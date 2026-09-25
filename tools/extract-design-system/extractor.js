@@ -12,6 +12,19 @@ if (!TARGET_URL) {
     process.exit(1);
 }
 
+// Options facultatives, a fournir ensemble : --out <dossier absolu> --prefix <slug>.
+// Sans elles : sortie historique (<nom-site>/blueprint.md + images/img_*).
+const optionValue = (name) => {
+    const i = process.argv.indexOf(name, 3);
+    return i === -1 ? null : (process.argv[i + 1] || null);
+};
+const OUT_DIR = optionValue('--out');
+const PREFIX = optionValue('--prefix');
+if ((OUT_DIR === null) !== (PREFIX === null) || (OUT_DIR !== null && !path.isAbsolute(OUT_DIR))) {
+    console.error("Erreur : --out <dossier absolu> et --prefix <slug> vont ensemble.");
+    process.exit(1);
+}
+
 function downloadImage(url, destPath) {
     return new Promise((resolve, reject) => {
         const protocol = url.startsWith('https') ? http : http2;
@@ -101,8 +114,9 @@ async function detectLibraries(page) {
 
 (async () => {
     const siteCleanName = TARGET_URL.replace(/https?:\/\/(www\.)?/, '').replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
-    const outputDir = path.join(process.cwd(), siteCleanName);
-    const imagesDir = path.join(outputDir, 'images');
+    const outputDir = OUT_DIR || path.join(process.cwd(), siteCleanName);
+    const imagesLabel = PREFIX ? `${PREFIX}_assets` : 'images';
+    const imagesDir = path.join(outputDir, imagesLabel);
 
     if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
     if (!fs.existsSync(imagesDir)) fs.mkdirSync(imagesDir, { recursive: true });
@@ -123,6 +137,7 @@ async function detectLibraries(page) {
     let globalAnimationRules = new Set();
     let htmlBlocks = {};
     let listImagesTelechargees = new Set();
+    const imageFiles = []; // {name, url} dans l'ordre de telechargement
     let librariesDetected = null;
 
     const MAX_PAGES = 4;
@@ -173,11 +188,14 @@ async function detectLibraries(page) {
                 if (!listImagesTelechargees.has(imgUrl)) {
                     try {
                         const ext = path.extname(new URL(imgUrl).pathname) || '.webp';
-                        const imgName = `img_${Date.now()}_${Math.floor(Math.random() * 1000)}${ext}`;
+                        const imgName = PREFIX
+                            ? `${PREFIX}_${String(listImagesTelechargees.size + 1).padStart(3, '0')}${ext}`
+                            : `img_${Date.now()}_${Math.floor(Math.random() * 1000)}${ext}`;
                         const imgDestPath = path.join(imagesDir, imgName);
                         await downloadImage(imgUrl, imgDestPath);
                         listImagesTelechargees.add(imgUrl);
-                        console.log(`  Image sauvegardee : ./images/${imgName}`);
+                        imageFiles.push({ name: imgName, url: imgUrl });
+                        console.log(`  Image sauvegardee : ./${imagesLabel}/${imgName}`);
                     } catch (e) { }
                 }
             }
@@ -277,7 +295,17 @@ async function detectLibraries(page) {
         out += `### Route analysee : ${route}\n\`\`\`html\n${html}\n\`\`\`\n\n`;
     }
 
-    const finalReportPath = path.join(outputDir, 'blueprint.md');
+    // Sections 1-5 identiques au mode historique ; l'index des images n'existe
+    // qu'en mode nominatif, pour que le blueprint pointe vers les fichiers.
+    if (PREFIX) {
+        out += `## 6. Images de reference\n| Fichier | Source |\n|---|---|\n`;
+        for (const { name, url } of imageFiles) {
+            out += `| ${imagesLabel}/${name} | ${url} |\n`;
+        }
+        out += `\n`;
+    }
+
+    const finalReportPath = path.join(outputDir, PREFIX ? `${PREFIX}_BLUEPRINT.md` : 'blueprint.md');
     fs.writeFileSync(finalReportPath, out);
 
     console.log(`\nExtraction terminee.`);

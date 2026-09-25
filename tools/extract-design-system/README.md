@@ -53,3 +53,40 @@ Sortie : `contenu_<nom-site>/CONTENU_<nom-site>.md` + `contenu_<nom-site>/images
 | Un client valide un site qu'il aime visuellement, sans rapport avec lui | `extractor.js` |
 | Un prospect a déjà un site, on veut reprendre son contenu en feature-parity | `extract-client-content.js` |
 | Les deux à la fois (site actuel du prospect + inspiration visuelle externe) | Lancer les deux outils séparément, sur deux URL différentes |
+
+## Usage autonome
+
+Depuis n'importe quel dossier, sans option :
+
+```bash
+extract-site https://ui.aceternity.com/
+```
+
+Lance uniquement `extractor.js` (jamais `extract-client-content.js`) et range
+tout, nommé par le site, dans `~/dev/extractions/`. L'URL doit commencer par
+`http://` ou `https://`, sinon la commande affiche l'usage et sort avec le
+code 1. À la fin : chemin du dossier, nombre de pages crawlées, nombre
+d'images téléchargées.
+
+```
+~/dev/extractions/<slug>_<AAAA-MM-JJ>/
+├── <slug>_BLUEPRINT.md
+└── <slug>_assets/
+    ├── <slug>_001.<ext>
+    ├── <slug>_002.<ext>
+    └── ...
+```
+
+- `<slug>` vient de l'URL (`https://www.bocuse.fr/fr/` → `bocuse-fr-fr`).
+- Rien n'est jamais écrasé : si le dossier existe déjà, le suivant prend le
+  suffixe `-2`, `-3`, etc.
+- Le blueprint se termine par une section « Images de référence » qui
+  associe chaque fichier `<slug>_assets/<slug>_NNN.<ext>` à son URL d'origine.
+- Installation : `~/.local/bin/extract-site` est un lien symbolique vers
+  `tools/extract-site.sh`.
+- `extractor.js` accepte `--out <dossier absolu> --prefix <slug>` (à fournir
+  ensemble) ; sans ces options il garde sa sortie historique
+  (`<nom_site>/blueprint.md` + `images/img_*`), utilisée par `init-project.sh`.
+
+**Rappel** : les assets d'un site tiers servent de référence visuelle. Ils
+ne sont jamais réutilisés dans un livrable client.
