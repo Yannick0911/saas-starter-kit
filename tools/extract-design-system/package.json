@@ -1,0 +1,13 @@
+{
+  "name": "extract-design-system",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Crawle un site d'inspiration multi-pages (jusqu'a 4 pages) et produit un blueprint.md (variables CSS, keyframes, regles d'animation, structure HTML par route) plus les images reelles du site (jamais de police/video/modele 3D persiste).",
+  "main": "extractor.js",
+  "scripts": {
+    "extract": "node extractor.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
