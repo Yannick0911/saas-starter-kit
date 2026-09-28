@@ -32,14 +32,17 @@ valid_slug() { [[ "$1" =~ $SLUG_RE ]] && (( ${#1} <= 60 )); }
 write_state() {
   local state="$1" attempts="$2" porte1="$3" details="$4" tmp
   tmp="$(mktemp "$S/porte1.json.XXXXXX")"
-  if [[ -z "$porte1" ]]; then
-    jq -n --arg state "$state" --argjson attempts "$attempts" \
-      '{state:$state, attempts:$attempts, porte1:null, details:""}' >"$tmp"
-  else
-    jq -n --arg state "$state" --argjson attempts "$attempts" \
-      --arg porte1 "$porte1" --arg details "$details" \
-      '{state:$state, attempts:$attempts, porte1:$porte1, details:$details}' >"$tmp"
-  fi
+  python3 -c '
+import json, sys
+state, attempts, porte1, details = sys.argv[1:5]
+data = {
+    "state": state,
+    "attempts": int(attempts),
+    "porte1": porte1 if porte1 else None,
+    "details": details if porte1 else "",
+}
+json.dump(data, sys.stdout)
+' "$state" "$attempts" "$porte1" "$details" >"$tmp"
   mv -f "$tmp" "$S/porte1.json"
 }
 
@@ -66,7 +69,17 @@ run_attempt() {
     echo "tentative $attempt: $ATT_DETAILS" >&2
     return 0
   fi
-  if ! porte1="$(jq -re '.structured_output.porte1' <<<"$out" 2>>"$errfile")"; then
+  if ! porte1="$(python3 -c '
+import json, sys
+try:
+    data = json.load(sys.stdin)
+    val = data["structured_output"]["porte1"]
+except Exception:
+    sys.exit(1)
+if not isinstance(val, str) or not val:
+    sys.exit(1)
+print(val)
+' <<<"$out" 2>>"$errfile")"; then
     ATT_PORTE1="ECHEC"
     ATT_DETAILS="sortie JSON invalide ou champ porte1 absent (tentative $attempt)"
     echo "tentative $attempt: $ATT_DETAILS" >&2
@@ -78,7 +91,15 @@ run_attempt() {
     echo "tentative $attempt: $ATT_DETAILS" >&2
     return 0
   fi
-  details="$(jq -r '.structured_output.details // ""' <<<"$out" 2>/dev/null || true)"
+  details="$(python3 -c '
+import json, sys
+try:
+    data = json.load(sys.stdin)
+    val = data.get("structured_output", {}).get("details", "")
+except Exception:
+    val = ""
+print(val if isinstance(val, str) else "")
+' <<<"$out" 2>/dev/null || true)"
   ATT_PORTE1="$porte1"
   ATT_DETAILS="$details"
 }
@@ -104,7 +125,7 @@ cmd_start() {
   valid_slug "$SLUG" || die 2 "slug invalide"
   [[ -n "$session_id" ]] || die 2 "session_id vide"
   command -v claude >/dev/null 2>&1 || die 3 "claude introuvable dans le PATH"
-  command -v jq >/dev/null 2>&1 || die 3 "jq introuvable dans le PATH"
+  command -v python3 >/dev/null 2>&1 || die 3 "python3 introuvable dans le PATH"
 
   S="$STATE_ROOT/$SLUG"; mkdir -p "$S"
   if worker_alive; then die 4 "porte1 deja en cours pour $SLUG"; fi

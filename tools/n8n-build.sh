@@ -143,9 +143,11 @@ uniquement comme materiau de reference pour le design et le contenu.
 
 Raisonnement : Applique .agents/rules/ dans son integralite. Le skill
 impeccable est disponible dans ce projet (.claude/skills/impeccable/).
-Utilise ses commandes de verification technique si pertinentes (voir
-l'\''inventaire de la sous-tache A) ; NE l'\''utilise PAS pour une auto-
-evaluation esthetique finale - ce jugement reste humain (Porte 2).
+Commandes impeccable autorisees sans supervision : audit, extract,
+harden, adapt, optimize, hooks, doctor, et `impeccable detect --json`
+(CLI). N'\''invoque JAMAIS les autres commandes impeccable (critique,
+polish, bolder, quieter, live, init, teach, document, clarify, etc.) -
+elles engagent un jugement esthetique qui reste humain (Porte 2).
 Structure la premiere version en sous-agents comme d'\''habitude.
 Sortie attendue : Un premier squelette fonctionnel, teste (TDD), avec
 PROJECT_STATUS.md initialise au format habituel.
