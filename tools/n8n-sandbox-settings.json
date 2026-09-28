@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push *)",
+      "Read(~/.ssh/**)", "Read(~/.claude/**)", "Read(~/.n8n/**)",
+      "Read(**/.env)", "Read(**/.env.*)", "Read(**/*.pem)", "Read(**/*.key)",
+      "Edit(~/.ssh/**)", "Edit(~/.claude/**)", "Edit(~/.n8n/**)",
+      "Edit(**/.claude/settings*.json)", "Edit(**/.mcp.json)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "network": { "allowedDomains": ["registry.npmjs.org"] },
+    "filesystem": {
+      "denyRead": ["~/"],
+      "allowRead": ["~/dev/extractions", "~/.impeccable/bin", "~/.nvm", "~/.local/bin", "~/.local/lib/node_modules/pnpm"]
+    },
+    "credentials": {
+      "files": [
+        { "path": "~/.ssh", "mode": "deny" },
+        { "path": "~/.claude", "mode": "deny" },
+        { "path": "~/.n8n", "mode": "deny" }
+      ]
+    }
+  }
+}
