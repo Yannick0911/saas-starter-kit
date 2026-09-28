@@ -12,9 +12,10 @@ fi
 dev="$HOME/dev"
 kit="$dev/saas-starter-kit"
 dir="$dev/$slug"
-# Source du skill impeccable : projet client, lecture seule, jamais modifie par ce script.
-impeccable_src="$dev/SoutraFood/.claude/skills/impeccable"
-impeccable_agents_src="$dev/SoutraFood/.claude/agents"
+# Source du skill impeccable : le kit lui-meme, comme .agents/rules/ et
+# .pre-commit-config.yaml (plus SoutraFood, cf. historique de ce fichier).
+impeccable_src="$kit/.claude/skills/impeccable"
+impeccable_agents_src="$kit/.claude/agents"
 # Binaire (~16 Mo) partage une seule fois sur la machine : c'est le meme chemin que
 # scripts/impeccable (le wrapper du skill) essaie deja en repli quand aucun binaire
 # n'est present a cote de lui (cf. ~/.impeccable/bin/impeccable dans son code).
@@ -23,6 +24,10 @@ impeccable_home_bin="$HOME/.impeccable/bin/impeccable"
 if [[ ! -d "$kit/.agents/rules" ]]; then
   echo "ERREUR: starter kit introuvable: $kit" >&2
   exit 3
+fi
+if [[ ! -f "$impeccable_src/SKILL.md" ]]; then
+  echo "ERREUR: skill impeccable introuvable dans le kit: $impeccable_src (SKILL.md manquant)" >&2
+  exit 4
 fi
 
 mkdir -p "$dir/.agents/rules"
@@ -37,37 +42,30 @@ done
 
 # --- Skill impeccable : fichiers texte/donnees copies par projet (petits), le
 # binaire scripts/bin/ (gros) ne l'est jamais, cf. impeccable_home_bin plus haut. ---
-if [[ -d "$impeccable_src" ]]; then
-  while IFS= read -r -d '' f; do
-    rel=".claude/skills/impeccable/${f#"$impeccable_src"/}"
-    mkdir -p "$dir/$(dirname "$rel")"
-    if [[ ! -e "$dir/$rel" ]]; then
-      cp "$f" "$dir/$rel"
-      copied+=("$rel")
-    fi
-  done < <(find "$impeccable_src" -path "$impeccable_src/scripts/bin" -prune -o -type f -print0)
-
-  mkdir -p "$dir/.claude/agents"
-  for f in "$impeccable_agents_src"/impeccable-*.md; do
-    [[ -e "$f" ]] || continue
-    rel=".claude/agents/$(basename "$f")"
-    if [[ ! -e "$dir/$rel" ]]; then
-      cp "$f" "$dir/$rel"
-      copied+=("$rel")
-    fi
-  done
-
-  if [[ ! -x "$impeccable_home_bin" ]]; then
-    src_bin="$impeccable_src/scripts/bin/linux-x64/impeccable"
-    if [[ -f "$src_bin" ]]; then
-      mkdir -p "$(dirname "$impeccable_home_bin")"
-      cp "$src_bin" "$impeccable_home_bin"
-      chmod +x "$impeccable_home_bin"
-      echo "Binaire impeccable installe (partage): $impeccable_home_bin"
-    fi
+while IFS= read -r -d '' f; do
+  rel=".claude/skills/impeccable/${f#"$impeccable_src"/}"
+  mkdir -p "$dir/$(dirname "$rel")"
+  if [[ ! -e "$dir/$rel" ]]; then
+    cp "$f" "$dir/$rel"
+    copied+=("$rel")
   fi
-else
-  echo "AVERTISSEMENT: skill impeccable introuvable ($impeccable_src), etape ignoree" >&2
+done < <(find "$impeccable_src" -path "$impeccable_src/scripts/bin" -prune -o -type f -print0)
+
+mkdir -p "$dir/.claude/agents"
+for f in "$impeccable_agents_src"/impeccable-*.md; do
+  [[ -e "$f" ]] || continue
+  rel=".claude/agents/$(basename "$f")"
+  if [[ ! -e "$dir/$rel" ]]; then
+    cp "$f" "$dir/$rel"
+    copied+=("$rel")
+  fi
+done
+
+if [[ ! -x "$impeccable_home_bin" ]]; then
+  # Le kit ne fournit pas scripts/bin/ (meme regle que par projet), donc rien a
+  # copier ici : scripts/impeccable telecharge lui-meme ce binaire au premier
+  # lancement (reseau requis) via sa propre chaine de repli.
+  echo "INFO: binaire impeccable absent de $impeccable_home_bin ; scripts/impeccable le telechargera au premier lancement, ou definir IMPECCABLE_BIN." >&2
 fi
 
 # --- Hook pre-commit (gitleaks), meme modele idempotent que .agents/rules ---
