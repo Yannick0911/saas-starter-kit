@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# n8n-porte1.sh - Porte 1 (verifications qualite) via Claude Code, appelee par n8n.
+#
+#   start  <slug> <session_id>   lance en tache de fond (jusqu'a 3 tentatives), rend la main
+#   status <slug>                 affiche l'etat en JSON
+#
+# Chaque tentative invoque `claude -p ... --resume <session_id> --output-format json
+# --json-schema ...` et lit .structured_output.porte1 dans le JSON renvoye sur stdout.
+# VALIDEE => arret immediat. ECHEC ou sortie inexploitable => nouvelle tentative,
+# jusqu'a 3 tentatives au total, puis arret sur ECHEC.
+# Etat : ~/.local/state/n8n-pipeline/<slug>/porte1.json
+set -euo pipefail
+
+STATE_ROOT="$HOME/.local/state/n8n-pipeline"
+SLUG_RE='^[a-z0-9]+(-[a-z0-9]+)*$'
+MAX_ATTEMPTS=3
+JSON_SCHEMA='{"type":"object","properties":{"porte1":{"type":"string","enum":["VALIDEE","ECHEC"]},"details":{"type":"string"}},"required":["porte1","details"]}'
+LOOP_PROMPT="$(cat <<'PROMPT_EOF'
+Verifie dans cet ordre : tests unitaires, tsc --noEmit, lint, build de
+production, absence d'erreur console et d'avertissement d'hydratation
+via Playwright, contraste et cibles tactiles >=44px, absence de
+debordement horizontal. Corrige tout ce qui echoue. Renvoie le champ
+porte1 a VALIDEE si tout est vert, ECHEC sinon, avec le detail dans
+details.
+PROMPT_EOF
+)"
+
+die() { local code="$1"; shift; echo "ERREUR: $*" >&2; exit "$code"; }
+valid_slug() { [[ "$1" =~ $SLUG_RE ]] && (( ${#1} <= 60 )); }
+
+# write_state <state> <attempts> <porte1|""> <details>
+write_state() {
+  local state="$1" attempts="$2" porte1="$3" details="$4" tmp
+  tmp="$(mktemp "$S/porte1.json.XXXXXX")"
+  if [[ -z "$porte1" ]]; then
+    jq -n --arg state "$state" --argjson attempts "$attempts" \
+      '{state:$state, attempts:$attempts, porte1:null, details:""}' >"$tmp"
+  else
+    jq -n --arg state "$state" --argjson attempts "$attempts" \
+      --arg porte1 "$porte1" --arg details "$details" \
+      '{state:$state, attempts:$attempts, porte1:$porte1, details:$details}' >"$tmp"
+  fi
+  mv -f "$tmp" "$S/porte1.json"
+}
+
+worker_alive() {
+  local pid
+  pid="$(cat "$S/worker.pid" 2>/dev/null || true)"
+  [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+  [[ -r "/proc/$pid/cmdline" ]] && tr '\0' ' ' <"/proc/$pid/cmdline" | grep -q "_worker $SLUG "
+}
+
+# run_attempt <session_id> <attempt_num> -> sets ATT_PORTE1, ATT_DETAILS
+run_attempt() {
+  local session_id="$1" attempt="$2" out rc porte1 details errfile
+  errfile="$S/attempt_${attempt}.err"
+  if out="$(claude -p "$LOOP_PROMPT" --resume "$session_id" --output-format json \
+      --json-schema "$JSON_SCHEMA" 2>"$errfile" </dev/null)"; then
+    rc=0
+  else
+    rc=$?
+  fi
+  if (( rc != 0 )); then
+    ATT_PORTE1="ECHEC"
+    ATT_DETAILS="echec technique : claude a quitte avec le code $rc (tentative $attempt)"
+    echo "tentative $attempt: $ATT_DETAILS" >&2
+    return 0
+  fi
+  if ! porte1="$(jq -re '.structured_output.porte1' <<<"$out" 2>>"$errfile")"; then
+    ATT_PORTE1="ECHEC"
+    ATT_DETAILS="sortie JSON invalide ou champ porte1 absent (tentative $attempt)"
+    echo "tentative $attempt: $ATT_DETAILS" >&2
+    return 0
+  fi
+  if [[ "$porte1" != "VALIDEE" && "$porte1" != "ECHEC" ]]; then
+    ATT_PORTE1="ECHEC"
+    ATT_DETAILS="valeur porte1 inattendue : $porte1 (tentative $attempt)"
+    echo "tentative $attempt: $ATT_DETAILS" >&2
+    return 0
+  fi
+  details="$(jq -r '.structured_output.details // ""' <<<"$out" 2>/dev/null || true)"
+  ATT_PORTE1="$porte1"
+  ATT_DETAILS="$details"
+}
+
+cmd_worker() {
+  SLUG="$1"; local session_id="$2"
+  S="$STATE_ROOT/$SLUG"
+  local attempt=0
+  while (( attempt < MAX_ATTEMPTS )); do
+    attempt=$((attempt + 1))
+    run_attempt "$session_id" "$attempt"
+    if [[ "$ATT_PORTE1" == "VALIDEE" ]] || (( attempt >= MAX_ATTEMPTS )); then
+      write_state TERMINE "$attempt" "$ATT_PORTE1" "$ATT_DETAILS"
+      return 0
+    fi
+    write_state EN_COURS "$attempt" "$ATT_PORTE1" "$ATT_DETAILS"
+  done
+}
+
+cmd_start() {
+  (( $# == 2 )) || die 2 "usage: start <slug> <session_id>"
+  SLUG="$1"; local session_id="$2"
+  valid_slug "$SLUG" || die 2 "slug invalide"
+  [[ -n "$session_id" ]] || die 2 "session_id vide"
+  command -v claude >/dev/null 2>&1 || die 3 "claude introuvable dans le PATH"
+  command -v jq >/dev/null 2>&1 || die 3 "jq introuvable dans le PATH"
+
+  S="$STATE_ROOT/$SLUG"; mkdir -p "$S"
+  if worker_alive; then die 4 "porte1 deja en cours pour $SLUG"; fi
+  rm -f "$S"/attempt_*.err "$S/worker.pid" "$S/worker.log"
+  write_state EN_COURS 0 "" ""
+
+  local self
+  self="$(readlink -f "${BASH_SOURCE[0]}")"
+  nohup "$self" _worker "$SLUG" "$session_id" >"$S/worker.log" 2>&1 </dev/null &
+  echo $! >"$S/worker.pid"
+  echo "STARTED $SLUG"
+}
+
+cmd_status() {
+  SLUG="${1:-}"
+  valid_slug "$SLUG" || die 2 "slug invalide"
+  S="$STATE_ROOT/$SLUG"
+  [[ -f "$S/porte1.json" ]] || die 3 "aucun etat pour $SLUG (lancez 'start' d'abord)"
+  cat "$S/porte1.json"
+}
+
+main() {
+  case "${1:-}" in
+    start) shift; cmd_start "$@" ;;
+    status) shift; cmd_status "$@" ;;
+    _worker) shift; cmd_worker "$@" ;;
+    *) die 2 "usage: $0 start <slug> <session_id> | status <slug>" ;;
+  esac
+}
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then main "$@"; fi
