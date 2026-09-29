@@ -21,6 +21,10 @@
 #
 #   status <slug>
 #       Affiche le contenu de build.json.
+#
+#   wait <slug> [secondes]
+#       Attend que build.json ne soit plus a l'etat EN_COURS (defaut 600,
+#       max 1800), puis affiche le meme JSON que "status" (code 0).
 set -euo pipefail
 
 # --- bootstrap node (meme repli que extract-site.sh : node pas toujours sur
@@ -42,6 +46,7 @@ SETTINGS="$kit_dir/tools/n8n-sandbox-settings.json"
 STATE_ROOT="$HOME/.local/state/n8n-pipeline"
 SLUG_RE='^[a-z0-9]+(-[a-z0-9]+)*$'
 RESULT_MAX_CHARS=4000
+POLL_STEP=15
 
 die() { echo "ERREUR: $*" >&2; exit 1; }
 usage() {
@@ -49,6 +54,7 @@ usage() {
   echo "        n8n-build.sh prompt <slug> <chemin_rapport_client> <chemin_blueprint_1> [<chemin_blueprint_2> ...]" >&2
   echo "        n8n-build.sh run <slug> <chemin_rapport_client> <chemin_blueprint_1> [<chemin_blueprint_2> ...]" >&2
   echo "        n8n-build.sh status <slug>" >&2
+  echo "        n8n-build.sh wait <slug> [secondes]" >&2
   exit 2
 }
 valid_slug() { [[ "$1" =~ $SLUG_RE ]] && (( ${#1} <= 60 )); }
@@ -236,6 +242,22 @@ cmd_status() {
   cat "$B/build.json"
 }
 
+cmd_wait() {
+  SLUG="${1:-}"; local max="${2:-600}" waited=0 out
+  valid_slug "$SLUG" || die "slug invalide: $SLUG"
+  [[ "$max" =~ ^[0-9]+$ ]] && (( max >= 1 && max <= 1800 )) || die "delai invalide (1 a 1800 s)"
+  while true; do
+    out="$(cmd_status "$SLUG")"
+    case "$out" in
+      *'"state": "EN_COURS"'*) ;;
+      *) echo "$out"; return 0 ;;
+    esac
+    if (( waited >= max )); then echo "$out"; return 0; fi
+    echo -n . >&2
+    sleep "$POLL_STEP"; waited=$((waited + POLL_STEP))
+  done
+}
+
 cmd="${1:-}"
 [ -n "$cmd" ] || usage
 shift
@@ -304,6 +326,10 @@ case "$cmd" in
 
   status)
     cmd_status "$@"
+    ;;
+
+  wait)
+    cmd_wait "$@"
     ;;
 
   *)
