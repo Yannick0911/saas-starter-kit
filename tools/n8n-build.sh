@@ -191,8 +191,8 @@ cmd_worker() {
       --settings "$SETTINGS" \
       --permission-mode dontAsk \
       --allowedTools "Bash,Read,Edit,Write" \
-      --max-turns 60 \
-      --max-budget-usd 5 \
+      --max-turns 90 \
+      --max-budget-usd 8 \
       --output-format json 2>"$B/worker.err" </dev/null)"; then
     rc=0
   else
