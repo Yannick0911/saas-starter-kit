@@ -116,7 +116,11 @@ Structure la premiere version en sous-agents comme d'\''habitude.
 Sortie attendue : Un premier squelette fonctionnel, teste (TDD), avec
 PROJECT_STATUS.md initialise au format habituel.
 Conditions d'\''arret : Commit avant toute modification. git diff en fin
-de tache. Squash les micro-commits. Aucun git push.
+de tache. Squash les micro-commits. Aucun git push. N'\''utilise JAMAIS
+`git add -A` ni `git add .` - certains dotfiles du projet sont remplaces
+par des peripheriques caracteres sous ce sandbox et font echouer un ajout
+non cible. Cible toujours des fichiers explicites (`git add fichier1
+fichier2 ...`).
 ' "$entreprise" "$slug" "$slug" "$rapport" "$blueprint_list"
 }
 
