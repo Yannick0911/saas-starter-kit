@@ -154,7 +154,7 @@ if out:
         num_turns = None
         total_cost_usd = None
         is_error = True
-        result = "sortie JSON de claude illisible: " + str(e)
+        result = "sortie JSON de claude illisible (" + str(e) + "): " + out
 else:
     session_id = None
     num_turns = None
@@ -206,7 +206,7 @@ cmd_worker() {
   fi
 
   if (( rc != 0 )); then
-    finalize_build_state "" "claude a quitte avec le code $rc, voir $B/worker.err"
+    finalize_build_state "$out" "claude a quitte avec le code $rc, voir $B/worker.err"
   else
     finalize_build_state "$out" ""
   fi
