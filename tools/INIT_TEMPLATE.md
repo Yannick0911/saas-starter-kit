@@ -11,7 +11,7 @@ Méthode : Ne suppose jamais qu'un outil, une API ou un package existe sans le v
 Tests : TDD et tests unitaires vérifiés exigés en permanence.
 
 3. Environnement et outils
-Starter kit : ~/dev/saas-starter-kit, 8 fichiers de règles sous .agents/rules/ (qualité, sécurité OWASP + IA, RGPD/ARTCI, SEO/launch, conventions de projet, workflow design web, ressenti premium). Déjà copiés dans ce projet — considère-les comme actifs, ne les redécris pas.
+Starter kit : ~/dev/saas-starter-kit, 10 fichiers de règles sous .agents/rules/ (qualité, sécurité OWASP + IA, RGPD/ARTCI, SEO/launch, conventions de projet, workflow design web, ressenti premium, motion vitrine premium, tendances design 2026). Déjà copiés dans ce projet — considère-les comme actifs, ne les redécris pas.
 Outils déjà actifs : superpowers (méthodologie SDLC), ponytail (anti-sur-ingénierie), impeccable (design anti-slop, déjà installé sur ce projet), prompt-master, gitleaks (pre-commit déjà configuré).
 Génération média : Google AI Pro disponible (Veo pour vidéo, Nano Banana pour image) — usage manuel via l'interface web, pas automatisable par un agent.
 Mémoire : PROJECT_STATUS.md à la racine est la source de vérité — lis-le avant d'agir, réécris-le entièrement (jamais de journal daté) après chaque changement significatif. Ce nom de fichier ne change jamais, quel que soit le projet.

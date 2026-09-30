@@ -87,7 +87,7 @@ génériques.
 
 Quatre patterns réels, avec leurs paramètres techniques concrets — à
 utiliser sélectivement selon ce que le projet justifie, pas
-systématiquement :
+systématiquement (Sauf projet vitrine premium : voir la règle 40) :
 
 - **Dock magnétique** (survol qui attire/déforme un élément) : physique
   de ressort type `type: "spring", stiffness: 250, damping: 12,
@@ -117,6 +117,7 @@ systématiquement :
   ScrollTrigger et SplitText sont gratuits en intégralité depuis 2025,
   plus de raison de les éviter pour une histoire de licence, mais ça ne
   dispense pas de vérifier si une animation CSS native suffirait déjà.
+  (Sauf projet vitrine premium : voir la règle 40).
 - **Le motion design est jugé par les Core Web Vitals sur les projets
   standards** (déjà couvert dans `20-launch-checklist.md`) — n'anime que
   `transform` et `opacity` (traités par le compositeur, sans recalcul de
@@ -141,7 +142,7 @@ systématiquement :
 - **Patterns datés à éviter** : apparition en fondu de chaque élément à
   chaque chargement de page (lu comme daté, pénalise la vitesse perçue),
   scroll-hijacking agité qui lutte contre la molette, spinners de
-  préchargement purement décoratifs.
+  préchargement purement décoratifs (Sauf projet vitrine premium : voir la règle 40).
 
 ## Catalogue de recettes d'effets — vocabulaire de motion design étendu
 
@@ -233,30 +234,25 @@ de zéro sur un type d'effet déjà catalogué.
 
 ## Outil d'extraction automatisée — `tools/extract-design-system/`
 
-Script Playwright du gabarit (`tools/extract-design-system/extract.js`) qui automatise la
-méthode de reverse engineering ci-dessus au lieu de la faire à la main via DevTools.
+Suite d'outils Playwright du gabarit (`tools/extract-site.sh`, `extractor.js`, `lib/motion-capture.js` et `extract-client-content.js`) qui automatise la méthode de reverse engineering et la capture dynamique des effets.
 
-**Mode d'usage — jamais une commande que l'utilisateur tape lui-même.** Quand l'utilisateur
-donne un lien de site d'inspiration dans le chat, en langage naturel, sans commande, c'est à
-l'agent d'exécuter l'outil dans son propre terminal, de lire le JSON produit, et de restituer
-directement le contenu de la fiche en réponse dans le chat — jamais de renvoyer l'utilisateur
-vers une commande à lancer. Séquence côté agent :
+**Mode d'usage — jamais une commande que l'utilisateur tape lui-même.** Quand l'utilisateur donne un lien de site d'inspiration dans le chat, en langage naturel, sans commande, c'est à l'agent d'exécuter l'outil dans son propre terminal, de lire le blueprint et le rapport d'effets produits, et de restituer directement le contenu de la fiche en réponse dans le chat — jamais de renvoyer l'utilisateur vers une commande à lancer. Séquence côté agent :
 
 ```
-node tools/extract-design-system/extract.js <url> <nom-du-site>
+tools/extract-site.sh <url> <prefix>
 ```
 
-puis lecture de `fiches/design-system-<nom-du-site>.json` et des captures d'écran, rédaction de
-`fiches/EXTRACTION_FICHE_<nom-du-site>.md` (recoupée avec le catalogue d'effets ci-dessus —
-nouvelle entrée proposée si aucune ne correspond), et présentation du contenu de cette fiche
-à l'utilisateur en réponse.
-
-Ce que le script produit (jamais de fichier média source, voir "Limite légale" ci-dessus) :
-variables CSS `:root`, palette de couleurs réellement utilisée, familles de polices par nom,
-bibliothèques d'animation détectées (globals `window.*` **et** signatures textuelles dans les
-scripts bundlés, car une lib tree-shakée n'expose pas toujours un global), captures d'écran et
-propriétés CSS calculées à 11 paliers de scroll (0% à 100% par pas de 10%), métadonnées seules
-(URL, type MIME, taille déclarée) pour toute police/vidéo/modèle 3D intercepté sur le réseau.
+Ce que le pipeline d'extraction produit :
+1. **Blueprint design system** : variables CSS `:root`, palette de couleurs réellement utilisée, familles de polices par nom, bibliothèques d'animation détectées, @keyframes et transitions déclarées.
+2. **Rapport d'effets réels (`<prefix>_EFFETS.md`)** :
+   - Détection runtime des bibliothèques (`window.gsap`, `ScrollTrigger`, `Lenis`, `THREE` et leurs versions).
+   - Relevé exhaustif des instances `ScrollTrigger` (trigger, start, end, scrub, pin, durées et eases).
+   - Captures et analyse du chargement (0.3s, 1s, 2s, 3s) pour le préchargeur et l'intro.
+   - Relevé mesuré à 11 paliers de défilement (0% à 100%) des propriétés calculées (`transform`, `opacity`, `clip-path`, `filter`, `visibility`) sur les éléments candidats réactifs.
+   - Mesures avant/après survol (hover) sur les éléments interactifs clés.
+   - Analyse des transitions de page et captures en mode mobile (390x844).
+3. **Captures visuelles (`<prefix>_frames/`)** : captures JPEG légères (qualité 70) documentant le chargement (`load-*.jpg`), le défilement (`scroll-*.jpg`), la transition (`trans-*.jpg`) et le mobile (`mobile-*.jpg`), placées hors du dossier des assets pour ne pas fausser le compte d'images.
+4. **Captures du site client existant (`extract-client-content.js`)** : captures d'accueil (chargement et scroll 0, 50, 100%) générées dans le dossier `frames/` du client.
 
 ## Extraction automatisée d'un site (à vérifier avant d'automatiser)
 

@@ -86,6 +86,16 @@ laisser l'agent décider par défaut :
       poids égal — l'accent (10%) réservé aux CTA et éléments actifs
       uniquement, jamais dilué ailleurs sur la page.
 
+## Mouvement (vitrine premium)
+
+Critères vérifiables applicables dès que `PROJECT_STATUS.md` déclare un « Type de projet : vitrine premium » :
+
+- [ ] **8 recettes distinctes livrées et vérifiables** dans le code, incluant les 5 obligatoires (hero animé, révélation de texte liée au scroll sur passage éditorial, parallaxe multicouche ou section épinglée, transition de page, moment WebGL/Three.js avec repli) — voir règle 40.
+- [ ] **Traçabilité des inspirations** : au moins 3 recettes dérivées des effets réels mesurés dans `<prefix>_EFFETS.md` et consignées dans `docs/motion-plan.md` — voir règle 40.
+- [ ] **Accessibilité et replis éprouvés** : `prefers-reduced-motion` respecté sans exception, repli tactile pour tout effet de pointeur (`pointer: fine`), poster de secours pour Three.js/vidéos — voir règle 40.
+- [ ] **Intégrité technique du rendu** : seules les propriétés compositées (`transform`, `opacity`, `clip-path`) sont animées ; imports WebGL dynamiques (`ssr: false`) ; contextes GSAP nettoyés au démontage (`ctx.revert()`) ; synchronisation Lenis-ScrollTrigger conforme à la doc officielle — voir règle 40.
+- [ ] **Bilan de livraison consigné** : sections « Effets livrés » et « Effets non livrés et pourquoi » complétées dans `PROJECT_STATUS.md` — voir règle 40.
+
 ## Ce que cette checklist ne peut pas remplacer
 
 Aucune règle ne rend un site "premium" à ta place — l'œil et la qualité

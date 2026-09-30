@@ -24,6 +24,12 @@ injection de prompt, RLS Supabase), et droit ivoirien/RGPD.
 - `.agents/rules/30-web-design-workflow.md` — **nouveau** : reverse
   engineering de sites de référence, bibliothèques DESIGN.md, vocabulaire
   motion design, vérification visuelle via le browser subagent Antigravity
+- `.agents/rules/35-premium-feel-checklist.md` — checklist ressenti premium,
+  système de composants, copywriting, direction artistique et motion
+- `.agents/rules/40-motion-vitrine-premium.md` — **nouveau** : standard de
+  mouvement et 8 recettes d'animation obligatoires pour vitrines premium
+- `.agents/rules/45-tendances-design-2026.md` — **nouveau** : 15 techniques
+  classées, palettes luxe et direction anti-IA issues des tendances 2026
 - `rules-extensions/` — extensions par stack, à créer au fur et à mesure
   (`RULES.python-fastapi.md`, `RULES.node-next.md`...)
 
