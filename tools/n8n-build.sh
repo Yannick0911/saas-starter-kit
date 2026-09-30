@@ -151,9 +151,12 @@ humain, abandonne cette sous-etape precise et continue sur le reste
 plutot que de retenter en boucle. N'\''invoque JAMAIS critique, document,
 overdrive, live - elles exigent un humain en direct et ne peuvent pas
 aboutir dans ce mode.
-Pour les visuels et photos manquants : le client n'\''a pas encore fourni
-d'\''images et ce projet est un PoC avant tout contact client. Utilise une
-banque d'\''images libres de droit (Unsplash, via UNSPLASH_ACCESS_KEY si
+Pour les visuels et photos : commence par les visuels reels du client,
+extraits de son site existant dans %s (s'\''il existe) : ouvre chaque
+image avec Read et reutilise en priorite celles qui servent (le logo
+surtout) en les copiant dans public/images. Ne complete qu'\''ensuite avec
+les sources suivantes, ce projet etant un PoC avant tout contact client.
+Utilise une banque d'\''images libres de droit (Unsplash, via UNSPLASH_ACCESS_KEY si
 elle est presente dans l'\''environnement) et/ou `impeccable generate-image`
 (repli OpenAI via OPENAI_API_KEY si elle est presente). Sans cle, tu
 peux aussi telecharger des photos Unsplash par identifiant, sans API :
@@ -181,7 +184,7 @@ de tache. Aucun git push. N'\''utilise JAMAIS
 par des peripheriques caracteres sous ce sandbox et font echouer un ajout
 non cible. Cible toujours des fichiers explicites (`git add fichier1
 fichier2 ...`).
-' "$entreprise" "$slug" "$slug" "$rapport" "$blueprint_list"
+' "$entreprise" "$slug" "$slug" "$rapport" "$blueprint_list" "$(dirname -- "$rapport")/images"
 }
 
 # finalize_build_state <sortie-json-brute-de-claude-ou-vide> <details-si-vide>
