@@ -156,10 +156,8 @@ extraits de son site existant dans %s (s'\''il existe) : ouvre chaque
 image avec Read et reutilise en priorite celles qui servent (le logo
 surtout) en les copiant dans public/images. Ne complete qu'\''ensuite avec
 les sources suivantes, ce projet etant un PoC avant tout contact client.
-Utilise une banque d'\''images libres de droit (Unsplash, via UNSPLASH_ACCESS_KEY si
-elle est presente dans l'\''environnement) et/ou `impeccable generate-image`
-(repli OpenAI via OPENAI_API_KEY si elle est presente). Sans cle, tu
-peux aussi telecharger des photos Unsplash par identifiant, sans API :
+Utilise des photos Unsplash libres de droit, telechargees par identifiant
+(le sandbox bloque les API d'\''images authentifiees, OpenAI comme Unsplash) :
 curl -fsSL -o public/images/<nom>.jpg "https://images.unsplash.com/<photo-id>?q=80&w=<largeur>&auto=format&fit=crop"
 (jamais plus.unsplash.com, reserve aux photos payantes). Un identifiant
 peut ne pas exister ou ne pas correspondre au sujet : curl -f doit
