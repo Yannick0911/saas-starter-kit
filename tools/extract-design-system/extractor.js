@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const http = require('https');
 const http2 = require('http');
+const { captureMotion, dismissConsentBanner } = require('./lib/motion-capture');
 
 const TARGET_URL = process.argv[2];
 
@@ -130,6 +131,19 @@ async function detectLibraries(page) {
     const normalizeUrl = (u) => u.replace(/\/$/, '') || u;
     const baseUrl = normalizeUrl(TARGET_URL);
 
+    // Capture des effets de mouvement sur la page d'accueil (best-effort, max 150 s)
+    console.log(`Lancement de l'analyse du mouvement et capture d'effets...`);
+    try {
+        await captureMotion(context, baseUrl, {
+            outputDir,
+            prefix: PREFIX,
+            timeoutMs: 140000
+        });
+        console.log(`Analyse du mouvement terminee.`);
+    } catch (err) {
+        console.error(`Avertissement motion-capture : ${err.message}`);
+    }
+
     let pagesAVisiter = [baseUrl];
     let pagesVisitees = new Set();
     let globalRootVariables = {};
@@ -154,6 +168,7 @@ async function detectLibraries(page) {
             page = await context.newPage();
             await page.goto(urlActuelle, { waitUntil: 'domcontentloaded', timeout: 60000 });
             await page.waitForTimeout(3000);
+            await dismissConsentBanner(page).catch(() => {});
 
             let scrollActuel = 0;
             const hauteurTotale = await page.evaluate(() => document.body.scrollHeight);

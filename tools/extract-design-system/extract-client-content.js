@@ -62,9 +62,11 @@ const COORD_PATTERNS = {
     const siteCleanName = TARGET_URL.replace(/https?:\/\/(www\.)?/, '').replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
     const outputDir = path.join(process.cwd(), `contenu_${siteCleanName}`);
     const imagesDir = path.join(outputDir, 'images');
+    const framesDir = path.join(outputDir, 'frames');
 
     if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });
     if (!fs.existsSync(imagesDir)) fs.mkdirSync(imagesDir, { recursive: true });
+    if (!fs.existsSync(framesDir)) fs.mkdirSync(framesDir, { recursive: true });
 
     console.log(`Dossier de sortie : ${outputDir}`);
     console.log(`Lancement du crawler d'inventaire de contenu...`);
@@ -97,7 +99,42 @@ const COORD_PATTERNS = {
         try {
             page = await context.newPage();
             await page.goto(urlActuelle, { waitUntil: 'domcontentloaded', timeout: 60000 });
-            await page.waitForTimeout(3000);
+
+            if (pagesVisitees.size === 1) {
+                // Captures de chargement a 0.3s, 1s, 2s, 3s sur la page d'accueil
+                const loadTimings = [
+                    { label: 'load-0.3s.jpg', delay: 300 },
+                    { label: 'load-1.0s.jpg', delay: 700 },
+                    { label: 'load-2.0s.jpg', delay: 1000 },
+                    { label: 'load-3.0s.jpg', delay: 1000 }
+                ];
+                for (const t of loadTimings) {
+                    await new Promise(r => setTimeout(r, t.delay));
+                    try {
+                        await page.screenshot({ path: path.join(framesDir, t.label), type: 'jpeg', quality: 70 });
+                    } catch { }
+                }
+
+                // Captures de paliers de defilement (0, 50, 100%)
+                try {
+                    const scrollPaliers = [
+                        { pct: 0, name: 'scroll-00.jpg' },
+                        { pct: 50, name: 'scroll-50.jpg' },
+                        { pct: 100, name: 'scroll-100.jpg' }
+                    ];
+                    for (const sp of scrollPaliers) {
+                        await page.evaluate((p) => {
+                            const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+                            window.scrollTo(0, Math.round(max * (p / 100)));
+                        }, sp.pct);
+                        await page.waitForTimeout(150);
+                        await page.screenshot({ path: path.join(framesDir, sp.name), type: 'jpeg', quality: 70 });
+                    }
+                    await page.evaluate(() => window.scrollTo(0, 0));
+                } catch { }
+            } else {
+                await page.waitForTimeout(3000);
+            }
 
             let scrollActuel = 0;
             const hauteurTotale = await page.evaluate(() => document.body.scrollHeight);
