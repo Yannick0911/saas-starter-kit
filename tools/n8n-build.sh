@@ -277,6 +277,7 @@ cmd_worker() {
     set +a
   fi
 
+  export PONYTAIL_DEFAULT_MODE="off"
   mkdir -p "$dev/$SLUG"
   if out="$(cd "$dev/$SLUG" && claude -p "$prompt_text" \
       --settings "$SETTINGS" \

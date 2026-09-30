@@ -26,6 +26,7 @@ if [ -s "$NVM_DIR/nvm.sh" ]; then
   nvm use default >/dev/null 2>&1 || true
 fi
 export PATH="$HOME/.local/bin:$PATH"
+export PONYTAIL_DEFAULT_MODE="off"
 
 dev="$HOME/dev"
 kit_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
