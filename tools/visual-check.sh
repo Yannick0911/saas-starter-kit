@@ -167,7 +167,7 @@ function discoverRoutes() {
     page.on("console", msg => {
       const text = msg.text();
       const type = msg.type();
-      if (type === "error") {
+      if (type === "error" && !text.includes("/_next/hmr")) {
         consoleErrors.push(`[${route}] Console Error: ${text}`);
       }
       if (/hydration|hydrated|did not match|react-dom/i.test(text)) {
