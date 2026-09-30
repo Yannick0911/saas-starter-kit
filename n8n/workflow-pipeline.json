@@ -131,7 +131,7 @@
       {
         "parameters": {
           "authentication": "privateKey",
-          "command": "=printf '%s' \"{{ $json.brief_b64 }}\" > /tmp/brief_akoula.b64 && wc -c /tmp/brief_akoula.b64 && \"$HOME/dev/saas-starter-kit/tools/n8n-build.sh\" write-brief \"{{ $json.slug }}\" < /tmp/brief_akoula.b64"
+          "command": "=printf '%s' \"{{ $json.brief_b64 }}\" > /tmp/brief-{{ $json.slug }}.b64 && wc -c /tmp/brief-{{ $json.slug }}.b64 && \"$HOME/dev/saas-starter-kit/tools/n8n-build.sh\" write-brief \"{{ $json.slug }}\" < /tmp/brief-{{ $json.slug }}.b64"
         },
         "type": "n8n-nodes-base.ssh",
         "typeVersion": 1,
