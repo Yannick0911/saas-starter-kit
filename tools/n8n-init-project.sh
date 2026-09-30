@@ -74,6 +74,14 @@ if [[ -f "$kit/.pre-commit-config.yaml" ]] && [[ ! -e "$dir/.pre-commit-config.y
   copied+=(".pre-commit-config.yaml")
 fi
 
+# --- Script de verification visuelle : copie tools/visual-check.sh vers scripts/visual-check.sh ---
+mkdir -p "$dir/scripts"
+if [[ -f "$kit/tools/visual-check.sh" ]] && [[ ! -e "$dir/scripts/visual-check.sh" ]]; then
+  cp "$kit/tools/visual-check.sh" "$dir/scripts/visual-check.sh"
+  chmod +x "$dir/scripts/visual-check.sh"
+  copied+=("scripts/visual-check.sh")
+fi
+
 cd "$dir"
 [[ -d .git ]] || git init -q -b main
 
