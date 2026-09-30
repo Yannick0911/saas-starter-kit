@@ -1,0 +1,165 @@
+[
+  {
+    "id": "pipeErreurNotion",
+    "name": "Pipeline - Erreur",
+    "active": false,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.errorTrigger",
+        "typeVersion": 1,
+        "position": [
+          0,
+          0
+        ],
+        "id": "4d5c83bb-d878-4618-801c-13cfe9c8c4ca",
+        "name": "Error Trigger"
+      },
+      {
+        "parameters": {
+          "resource": "databasePage",
+          "operation": "getAll",
+          "dataSourceId": {
+            "__rl": true,
+            "value": "45d5f159-07dc-4f7a-a400-3567d2056dcb",
+            "mode": "list",
+            "cachedResultName": "Prospection_Tracker_2026"
+          },
+          "returnAll": true,
+          "filterType": "manual",
+          "filters": {
+            "conditions": [
+              {
+                "key": "Statut|select",
+                "condition": "equals",
+                "optionValue": "En construction"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.notion",
+        "typeVersion": 3,
+        "position": [
+          224,
+          0
+        ],
+        "id": "76d9abb6-1041-4bfa-b69b-0e70cc3430d1",
+        "name": "Fiches En construction",
+        "credentials": {
+          "notionApi": {
+            "id": "W68rOpuCc9hBtiVd",
+            "name": "Notion account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "databasePage",
+          "operation": "update",
+          "pageId": {
+            "__rl": true,
+            "value": "={{ $json.id }}",
+            "mode": "id"
+          },
+          "propertiesUi": {
+            "propertyValues": [
+              {
+                "key": "Statut|select",
+                "selectValue": "Bloque technique"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.notion",
+        "typeVersion": 3,
+        "position": [
+          448,
+          0
+        ],
+        "id": "bbd62264-7970-46f1-b35c-9ce066fafd04",
+        "name": "Statut Bloque technique",
+        "credentials": {
+          "notionApi": {
+            "id": "W68rOpuCc9hBtiVd",
+            "name": "Notion account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "block",
+          "operation": "append",
+          "blockId": {
+            "__rl": true,
+            "value": "={{ $json.id }}",
+            "mode": "id"
+          },
+          "blockUi": {
+            "blockValues": [
+              {
+                "type": "paragraph",
+                "textContent": "={{ 'Pipeline n8n - echec ' + new Date().toISOString() + ' | workflow : ' + $('Error Trigger').first().json.workflow.name + ' | execution : ' + ($('Error Trigger').first().json.execution?.id ?? 'inconnue') + ' | noeud en echec : ' + ($('Error Trigger').first().json.execution?.lastNodeExecuted ?? 'inconnu') + ' | message : ' + String($('Error Trigger').first().json.execution?.error?.message ?? $('Error Trigger').first().json.trigger?.error?.message ?? 'inconnu').slice(0, 1500) }}"
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.notion",
+        "typeVersion": 3,
+        "position": [
+          672,
+          0
+        ],
+        "id": "af3f20e1-f06a-4d7a-9938-658bda8ffa1d",
+        "name": "Motif dans la page",
+        "credentials": {
+          "notionApi": {
+            "id": "W68rOpuCc9hBtiVd",
+            "name": "Notion account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "Error Trigger": {
+        "main": [
+          [
+            {
+              "node": "Fiches En construction",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Fiches En construction": {
+        "main": [
+          [
+            {
+              "node": "Statut Bloque technique",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Statut Bloque technique": {
+        "main": [
+          [
+            {
+              "node": "Motif dans la page",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1"
+    },
+    "pinData": {}
+  }
+]

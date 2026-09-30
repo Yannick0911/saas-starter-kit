@@ -779,7 +779,8 @@
     },
     "settings": {
       "executionOrder": "v1",
-      "binaryMode": "separate"
+      "binaryMode": "separate",
+      "errorWorkflow": "pipeErreurNotion"
     },
     "staticData": null,
     "meta": {
