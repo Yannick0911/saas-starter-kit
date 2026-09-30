@@ -6,6 +6,7 @@
 #   wait   <slug> [secondes]      attend que porte1.json ne soit plus EN_COURS (defaut 600,
 #                                 max 10800), puis affiche le meme JSON que "status"
 #
+# Plafond par tentative : --max-turns 40, --max-budget-usd 4.
 # Chaque tentative invoque, depuis ~/dev/<slug> (les sessions sont rangees par
 # repertoire de travail, --resume n'y retrouve la session du build que la),
 # `claude -p ... --resume <session_id>` avec le meme sandbox que le build, et lit
@@ -80,6 +81,8 @@ run_attempt() {
       --settings "$SETTINGS" \
       --permission-mode dontAsk \
       --allowedTools "Bash,Read,Edit,Write" \
+      --max-turns 40 \
+      --max-budget-usd 4 \
       --output-format json \
       --json-schema "$JSON_SCHEMA" 2>"$errfile" </dev/null)"; then
     rc=0
