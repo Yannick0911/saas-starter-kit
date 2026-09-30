@@ -91,17 +91,41 @@ run_attempt() {
     rc=$?
   fi
   if (( rc != 0 )); then
-    local reason
+    local reason is_limit err_content
+    err_content=""
+    [[ -f "$errfile" ]] && err_content="$(cat "$errfile" 2>/dev/null || true)"
     reason="$(python3 -c '
-import json, sys
+import json, re, sys
 raw = sys.stdin.read()
-try:
-    d = json.loads(raw)
-    msg = d.get("result") or "; ".join(d.get("errors") or []) or d.get("subtype") or ""
-except Exception:
-    msg = raw.strip()
-print(str(msg)[:300])
-' <<<"$out" 2>/dev/null || true)"
+reset_line = ""
+for line in raw.splitlines():
+    if re.search(r"(session|usage|rate) limit|resets [0-9]", line, re.I):
+        reset_line = line.strip()
+        break
+if reset_line:
+    print(reset_line[:300])
+else:
+    try:
+        d = json.loads(raw)
+        msg = d.get("result") or "; ".join(d.get("errors") or []) or d.get("subtype") or ""
+    except Exception:
+        msg = raw.strip()
+    print(str(msg)[:300])
+' <<<"$out $err_content" 2>/dev/null || true)"
+    is_limit="$(python3 -c '
+import re, sys
+raw = sys.stdin.read()
+if re.search(r"(session|usage|rate) limit|resets [0-9]", raw, re.I):
+    print("1")
+else:
+    print("0")
+' <<<"$out $err_content $reason" 2>/dev/null || echo "0")"
+    if [[ "$is_limit" == "1" ]]; then
+      ATT_PORTE1="NON_EXECUTEE"
+      ATT_DETAILS="${reason:-limite d usage du compte atteinte}"
+      echo "tentative $attempt: limite d usage detectee, pas de retry : $ATT_DETAILS" >&2
+      return 0
+    fi
     ATT_PORTE1="ECHEC"
     ATT_DETAILS="echec technique : claude a quitte avec le code $rc (tentative $attempt)${reason:+ : $reason}"
     echo "tentative $attempt: $ATT_DETAILS" >&2
@@ -149,7 +173,7 @@ cmd_worker() {
   while (( attempt < MAX_ATTEMPTS )); do
     attempt=$((attempt + 1))
     run_attempt "$session_id" "$attempt"
-    if [[ "$ATT_PORTE1" == "VALIDEE" ]] || (( attempt >= MAX_ATTEMPTS )); then
+    if [[ "$ATT_PORTE1" == "VALIDEE" ]] || [[ "$ATT_PORTE1" == "NON_EXECUTEE" ]] || (( attempt >= MAX_ATTEMPTS )); then
       write_state TERMINE "$attempt" "$ATT_PORTE1" "$ATT_DETAILS"
       return 0
     fi

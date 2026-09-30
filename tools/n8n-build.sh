@@ -258,23 +258,11 @@ worker_alive() {
 cmd_worker() {
   SLUG="$1"; shift
   B="$STATE_ROOT/$SLUG"
-  local prompt_text out rc image_env
+  local prompt_text out rc
 
   if ! prompt_text="$(build_prompt "$SLUG" "$@" 2>"$B/prompt.err")"; then
     finalize_build_state "" "echec assemblage du prompt : $(cat "$B/prompt.err" 2>/dev/null)"
     return 0
-  fi
-
-  # Cles de generation d'image optionnelles (OPENAI_API_KEY, UNSPLASH_ACCESS_KEY),
-  # jamais creees par ce script, jamais affichees/loggees. Absentes -> on continue
-  # sans erreur ; le sandbox lui-meme (n8n-sandbox-settings.json) interdit de
-  # toute facon la lecture de ce fichier par l'agent claude.
-  image_env="$HOME/.config/n8n-pipeline/image-providers.env"
-  if [ -r "$image_env" ]; then
-    set -a
-    # shellcheck disable=SC1090
-    . "$image_env" 2>/dev/null || true
-    set +a
   fi
 
   export PONYTAIL_DEFAULT_MODE="off"

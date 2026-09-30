@@ -1,11 +1,11 @@
 [
   {
-    "updatedAt": "2026-09-29T13:12:23.720Z",
+    "updatedAt": "2026-09-30T15:57:27.000Z",
     "createdAt": "2026-09-26T05:24:10.644Z",
     "id": "e9etqIVggR1SRJ0X",
     "name": "My workflow",
     "description": null,
-    "active": false,
+    "active": true,
     "isArchived": false,
     "nodes": [
       {
@@ -431,7 +431,7 @@
       },
       {
         "parameters": {
-          "jsCode": "const b = $('Check Build').first().json;\nconst port = String($('Infos projet').first().json.stdout || '').trim() || 'inconnu';\nlet porte1 = null, porte1Msg = 'non lancee (build en echec)';\nif (b.go_porte1) {\n  let start = null, wait = null;\n  try { start = $('Porte 1 Start').first().json; } catch (e) {}\n  try { wait = $('Porte 1 Wait').first().json; } catch (e) {}\n  if (!start || start.code !== 0) {\n    porte1Msg = 'demarrage en echec : ' + String((start && (start.error || start.stderr || start.stdout)) || 'inconnu').slice(0, 300);\n  } else {\n    try { porte1 = JSON.parse(String((wait && wait.stdout) || '').trim()); } catch (e) { porte1 = null; }\n    if (!porte1) porte1Msg = 'etat Porte 1 illisible';\n    else if (porte1.state !== 'TERMINE') porte1Msg = 'toujours ' + porte1.state + ' apres 10800 s';\n    else porte1Msg = porte1.porte1 + ' en ' + porte1.attempts + ' tentative(s)' + (porte1.details ? ' : ' + String(porte1.details).slice(0, 600) : '');\n  }\n}\nconst porte1Ok = !!(porte1 && porte1.state === 'TERMINE' && porte1.porte1 === 'VALIDEE');\nconst ok = porte1Ok && (b.build_ok || b.limit_hit);\nconst statut = ok ? 'A valider' : 'Bloque technique';\nconst lines = [];\nif (b.limit_hit && porte1Ok) lines.push('Build interrompu par une limite, Porte 1 validée : site probablement utilisable mais peut-être incomplet');\nlines.push(\n  'Pipeline n8n - ' + new Date().toISOString(),\n  'Statut : ' + statut,\n  'Projet : ~/dev/' + b.slug,\n  'Lancement : cd ~/dev/' + b.slug + ' && pnpm dev (port ' + port + ')',\n  'Build : ' + (b.build_ok ? 'OK' : (b.limit_hit ? 'LIMITE ATTEINTE - ' : 'ECHEC - ') + b.message),\n  'Cout total : ' + (b.total_cost_usd != null ? b.total_cost_usd + ' USD' : 'inconnu') + ' | Tours : ' + (b.num_turns != null ? b.num_turns : 'inconnu'),\n  'Porte 1 : ' + porte1Msg,\n);\nreturn [{ json: { page_id: b.page_id, statut, resume: lines.join('\\n').slice(0, 1900) } }];"
+          "jsCode": "const b = $('Check Build').first().json;\nconst port = String($('Infos projet').first().json.stdout || '').trim() || 'inconnu';\nlet porte1 = null, porte1Msg = 'non lancee (build en echec)';\nif (b.go_porte1) {\n  let start = null, wait = null;\n  try { start = $('Porte 1 Start').first().json; } catch (e) {}\n  try { wait = $('Porte 1 Wait').first().json; } catch (e) {}\n  if (!start || start.code !== 0) {\n    porte1Msg = 'demarrage en echec : ' + String((start && (start.error || start.stderr || start.stdout)) || 'inconnu').slice(0, 300);\n  } else {\n    try { porte1 = JSON.parse(String((wait && wait.stdout) || '').trim()); } catch (e) { porte1 = null; }\n    if (!porte1) porte1Msg = 'etat Porte 1 illisible';\n    else if (porte1.state !== 'TERMINE') porte1Msg = 'toujours ' + porte1.state + ' apres 10800 s';\n    else porte1Msg = porte1.porte1 + ' en ' + porte1.attempts + ' tentative(s)' + (porte1.details ? ' : ' + String(porte1.details).slice(0, 600) : '');\n  }\n}\nconst porte1Ok = !!(porte1 && porte1.state === 'TERMINE' && porte1.porte1 === 'VALIDEE');\nconst porte1Limit = !!(porte1 && porte1.state === 'TERMINE' && porte1.porte1 === 'NON_EXECUTEE');\nconst buildOk = !!(b.build_ok || b.limit_hit);\nconst ok = porte1Ok && buildOk;\nconst statut = (ok || (buildOk && porte1Limit)) ? 'A valider' : 'Bloque technique';\nconst lines = [];\nif (buildOk && porte1Limit) {\n  lines.push(\"Vérifications automatiques non exécutées (limite d'usage du compte) : à relancer avec n8n-porte1.sh start \" + b.slug + \" \" + b.session_id);\n} else if (b.limit_hit && porte1Ok) {\n  lines.push('Build interrompu par une limite, Porte 1 validée : site probablement utilisable mais peut-être incomplet');\n}\nlines.push(\n  'Pipeline n8n - ' + new Date().toISOString(),\n  'Statut : ' + statut,\n  'Projet : ~/dev/' + b.slug,\n  'Lancement : cd ~/dev/' + b.slug + ' && pnpm dev (port ' + port + ')',\n  'Build : ' + (b.build_ok ? 'OK' : (b.limit_hit ? 'LIMITE ATTEINTE - ' : 'ECHEC - ') + b.message),\n  'Cout total : ' + (b.total_cost_usd != null ? b.total_cost_usd + ' USD' : 'inconnu') + ' | Tours : ' + (b.num_turns != null ? b.num_turns : 'inconnu'),\n  'Porte 1 : ' + porte1Msg,\n);\nreturn [{ json: { page_id: b.page_id, statut, resume: lines.join('\\n').slice(0, 1900) } }];"
         },
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
@@ -782,16 +782,25 @@
       "binaryMode": "separate",
       "errorWorkflow": "pipeErreurNotion"
     },
-    "staticData": null,
+    "staticData": {
+      "node:Schedule Trigger": {
+        "recurrenceRules": [
+          null
+        ],
+        "recurrenceRuleSignatures": [
+          null
+        ]
+      }
+    },
     "meta": {
       "templateCredsSetupCompleted": true
     },
     "nodeGroups": [],
     "pinData": {},
-    "versionId": "ffa0a7a5-4ca5-4283-8bbf-bb252a52aa75",
-    "activeVersionId": null,
-    "versionCounter": 82,
-    "triggerCount": 0,
+    "versionId": "38a448e0-9d51-4056-b559-544c3f4f5080",
+    "activeVersionId": "38a448e0-9d51-4056-b559-544c3f4f5080",
+    "versionCounter": 83,
+    "triggerCount": 1,
     "sourceWorkflowId": null,
     "tags": [],
     "shared": [
