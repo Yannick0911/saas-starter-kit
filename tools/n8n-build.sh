@@ -114,10 +114,23 @@ uniquement comme materiau de reference pour le design et le contenu.
 Raisonnement : Applique .agents/rules/ dans son integralite. Le skill
 impeccable est disponible dans ce projet (.claude/skills/impeccable/).
 Commandes impeccable autorisees sans supervision : audit, extract,
-harden, adapt, optimize, hooks, doctor, et `impeccable detect --json`
-(CLI). N'\''invoque JAMAIS les autres commandes impeccable (critique,
-polish, bolder, quieter, live, init, teach, document, clarify, etc.) -
-elles engagent un jugement esthetique qui reste humain (Porte 2).
+harden, adapt, optimize, hooks, doctor, impeccable detect --json,
+polish, animate, colorize, typeset, layout, delight, onboard,
+clarify, bolder, quieter, init (alias: teach). Si bolder, quieter ou
+init declenchent un point d'\''arret qu'\''ils ne peuvent pas resoudre sans
+humain, abandonne cette sous-etape precise et continue sur le reste
+plutot que de retenter en boucle. N'\''invoque JAMAIS critique, document,
+overdrive, live - elles exigent un humain en direct et ne peuvent pas
+aboutir dans ce mode.
+Pour les visuels et photos manquants : le client n'\''a pas encore fourni
+d'\''images et ce projet est un PoC avant tout contact client. Utilise une
+banque d'\''images libres de droit (Unsplash, via UNSPLASH_ACCESS_KEY si
+elle est presente dans l'\''environnement) et/ou `impeccable generate-image`
+(repli OpenAI via OPENAI_API_KEY si elle est presente). Si aucune des
+deux cles n'\''est disponible, utilise du visuel programmatique (formes,
+degrades, motifs generatifs en CSS/SVG) plutot que d'\''inventer une
+source d'\''image non autorisee. N'\''utilise JAMAIS une recherche
+d'\''images generique (Google Images ou equivalent).
 Structure la premiere version en sous-agents comme d'\''habitude.
 Sortie attendue : Un premier squelette fonctionnel, teste (TDD), avec
 PROJECT_STATUS.md initialise au format habituel.
@@ -185,11 +198,23 @@ worker_alive() {
 cmd_worker() {
   SLUG="$1"; shift
   B="$STATE_ROOT/$SLUG"
-  local prompt_text out rc
+  local prompt_text out rc image_env
 
   if ! prompt_text="$(build_prompt "$SLUG" "$@" 2>"$B/prompt.err")"; then
     finalize_build_state "" "echec assemblage du prompt : $(cat "$B/prompt.err" 2>/dev/null)"
     return 0
+  fi
+
+  # Cles de generation d'image optionnelles (OPENAI_API_KEY, UNSPLASH_ACCESS_KEY),
+  # jamais creees par ce script, jamais affichees/loggees. Absentes -> on continue
+  # sans erreur ; le sandbox lui-meme (n8n-sandbox-settings.json) interdit de
+  # toute facon la lecture de ce fichier par l'agent claude.
+  image_env="$HOME/.config/n8n-pipeline/image-providers.env"
+  if [ -r "$image_env" ]; then
+    set -a
+    # shellcheck disable=SC1090
+    . "$image_env" 2>/dev/null || true
+    set +a
   fi
 
   mkdir -p "$dev/$SLUG"
