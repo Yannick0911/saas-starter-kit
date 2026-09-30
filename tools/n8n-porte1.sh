@@ -3,15 +3,34 @@
 #
 #   start  <slug> <session_id>   lance en tache de fond (jusqu'a 3 tentatives), rend la main
 #   status <slug>                 affiche l'etat en JSON
+#   wait   <slug> [secondes]      attend que porte1.json ne soit plus EN_COURS (defaut 600,
+#                                 max 10800), puis affiche le meme JSON que "status"
 #
-# Chaque tentative invoque `claude -p ... --resume <session_id> --output-format json
-# --json-schema ...` et lit .structured_output.porte1 dans le JSON renvoye sur stdout.
+# Chaque tentative invoque, depuis ~/dev/<slug> (les sessions sont rangees par
+# repertoire de travail, --resume n'y retrouve la session du build que la),
+# `claude -p ... --resume <session_id>` avec le meme sandbox que le build, et lit
+# .structured_output.porte1 dans le JSON renvoye sur stdout.
 # VALIDEE => arret immediat. ECHEC ou sortie inexploitable => nouvelle tentative,
 # jusqu'a 3 tentatives au total, puis arret sur ECHEC.
-# Etat : ~/.local/state/n8n-pipeline/<slug>/porte1.json
+# Etat : ~/.local/state/n8n-pipeline/<slug>/porte1.json (+ porte1.pid, porte1.log :
+# noms distincts de ceux du build, qui partage ce repertoire)
 set -euo pipefail
 
+# --- bootstrap node, identique a n8n-build.sh (claude pas sur le PATH d'un
+#     shell non interactif lance par n8n) ---
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+  # shellcheck disable=SC1091
+  \. "$NVM_DIR/nvm.sh"
+  nvm use default >/dev/null 2>&1 || true
+fi
+export PATH="$HOME/.local/bin:$PATH"
+
+dev="$HOME/dev"
+kit_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+SETTINGS="$kit_dir/tools/n8n-sandbox-settings.json"
 STATE_ROOT="$HOME/.local/state/n8n-pipeline"
+POLL_STEP=15
 SLUG_RE='^[a-z0-9]+(-[a-z0-9]+)*$'
 MAX_ATTEMPTS=3
 JSON_SCHEMA='{"type":"object","properties":{"porte1":{"type":"string","enum":["VALIDEE","ECHEC"]},"details":{"type":"string"}},"required":["porte1","details"]}'
@@ -48,7 +67,7 @@ json.dump(data, sys.stdout)
 
 worker_alive() {
   local pid
-  pid="$(cat "$S/worker.pid" 2>/dev/null || true)"
+  pid="$(cat "$S/porte1.pid" 2>/dev/null || true)"
   [[ "$pid" =~ ^[0-9]+$ ]] || return 1
   [[ -r "/proc/$pid/cmdline" ]] && tr '\0' ' ' <"/proc/$pid/cmdline" | grep -q "_worker $SLUG "
 }
@@ -57,7 +76,11 @@ worker_alive() {
 run_attempt() {
   local session_id="$1" attempt="$2" out rc porte1 details errfile
   errfile="$S/attempt_${attempt}.err"
-  if out="$(claude -p "$LOOP_PROMPT" --resume "$session_id" --output-format json \
+  if out="$(cd "$dev/$SLUG" && claude -p "$LOOP_PROMPT" --resume "$session_id" \
+      --settings "$SETTINGS" \
+      --permission-mode dontAsk \
+      --allowedTools "Bash,Read,Edit,Write" \
+      --output-format json \
       --json-schema "$JSON_SCHEMA" 2>"$errfile" </dev/null)"; then
     rc=0
   else
@@ -126,16 +149,17 @@ cmd_start() {
   [[ -n "$session_id" ]] || die 2 "session_id vide"
   command -v claude >/dev/null 2>&1 || die 3 "claude introuvable dans le PATH"
   command -v python3 >/dev/null 2>&1 || die 3 "python3 introuvable dans le PATH"
+  [[ -d "$dev/$SLUG" ]] || die 3 "projet introuvable : $dev/$SLUG"
 
   S="$STATE_ROOT/$SLUG"; mkdir -p "$S"
   if worker_alive; then die 4 "porte1 deja en cours pour $SLUG"; fi
-  rm -f "$S"/attempt_*.err "$S/worker.pid" "$S/worker.log"
+  rm -f "$S"/attempt_*.err "$S/porte1.pid" "$S/porte1.log"
   write_state EN_COURS 0 "" ""
 
   local self
   self="$(readlink -f "${BASH_SOURCE[0]}")"
-  nohup "$self" _worker "$SLUG" "$session_id" >"$S/worker.log" 2>&1 </dev/null &
-  echo $! >"$S/worker.pid"
+  nohup "$self" _worker "$SLUG" "$session_id" >"$S/porte1.log" 2>&1 </dev/null &
+  echo $! >"$S/porte1.pid"
   echo "STARTED $SLUG"
 }
 
@@ -147,12 +171,29 @@ cmd_status() {
   cat "$S/porte1.json"
 }
 
+cmd_wait() {
+  SLUG="${1:-}"; local max="${2:-600}" waited=0 out
+  valid_slug "$SLUG" || die 2 "slug invalide"
+  [[ "$max" =~ ^[0-9]+$ ]] && (( max >= 1 && max <= 10800 )) || die 2 "delai invalide (1 a 10800 s)"
+  while true; do
+    out="$(cmd_status "$SLUG")"
+    case "$out" in
+      *'"state": "EN_COURS"'*) ;;
+      *) echo "$out"; return 0 ;;
+    esac
+    if (( waited >= max )); then echo "$out"; return 0; fi
+    echo -n . >&2
+    sleep "$POLL_STEP"; waited=$((waited + POLL_STEP))
+  done
+}
+
 main() {
   case "${1:-}" in
     start) shift; cmd_start "$@" ;;
     status) shift; cmd_status "$@" ;;
+    wait) shift; cmd_wait "$@" ;;
     _worker) shift; cmd_worker "$@" ;;
-    *) die 2 "usage: $0 start <slug> <session_id> | status <slug>" ;;
+    *) die 2 "usage: $0 start <slug> <session_id> | status <slug> | wait <slug> [secondes]" ;;
   esac
 }
 

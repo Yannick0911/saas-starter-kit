@@ -24,7 +24,7 @@
 #
 #   wait <slug> [secondes]
 #       Attend que build.json ne soit plus a l'etat EN_COURS (defaut 600,
-#       max 1800), puis affiche le meme JSON que "status" (code 0).
+#       max 10800), puis affiche le meme JSON que "status" (code 0).
 set -euo pipefail
 
 # --- bootstrap node (meme repli que extract-site.sh : node pas toujours sur
@@ -303,7 +303,7 @@ cmd_status() {
 cmd_wait() {
   SLUG="${1:-}"; local max="${2:-600}" waited=0 out
   valid_slug "$SLUG" || die "slug invalide: $SLUG"
-  [[ "$max" =~ ^[0-9]+$ ]] && (( max >= 1 && max <= 1800 )) || die "delai invalide (1 a 1800 s)"
+  [[ "$max" =~ ^[0-9]+$ ]] && (( max >= 1 && max <= 10800 )) || die "delai invalide (1 a 10800 s)"
   while true; do
     out="$(cmd_status "$SLUG")"
     case "$out" in
