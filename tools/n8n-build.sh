@@ -187,8 +187,11 @@ fichier2 ...`).
 # finalize_build_state <sortie-json-brute-de-claude-ou-vide> <details-si-vide>
 # Ecrit B/build.json de facon atomique (mktemp + mv). Si le 1er argument est
 # non vide, on le traite comme le JSON --output-format json de claude et on en
-# extrait session_id/num_turns/total_cost_usd/is_error/result ; sinon on ecrit
-# un etat d'erreur synthetique avec le 2e argument comme detail.
+# extrait session_id/num_turns/total_cost_usd/is_error/subtype/result ; sinon on
+# ecrit
+# un etat d'erreur synthetique avec le 2e argument comme detail. subtype
+# (success, error_max_turns, error_max_budget_usd, error_during_execution...)
+# distingue une limite atteinte d'un vrai crash.
 finalize_build_state() {
   local out="$1" fallback="$2" tmp
   tmp="$(mktemp "$B/build.json.XXXXXX")"
@@ -202,18 +205,21 @@ if out:
         num_turns = data.get("num_turns")
         total_cost_usd = data.get("total_cost_usd")
         is_error = bool(data.get("is_error"))
-        result = data.get("result") or ""
+        subtype = data.get("subtype")
+        result = data.get("result") or "; ".join(data.get("errors") or [])
     except Exception as e:
         session_id = None
         num_turns = None
         total_cost_usd = None
         is_error = True
+        subtype = None
         result = "sortie JSON de claude illisible (" + str(e) + "): " + out
 else:
     session_id = None
     num_turns = None
     total_cost_usd = None
     is_error = True
+    subtype = None
     result = fallback
 if len(result) > max_chars:
     result = result[:max_chars] + "... [tronque]"
@@ -223,6 +229,7 @@ json.dump({
     "num_turns": num_turns,
     "total_cost_usd": total_cost_usd,
     "is_error": is_error,
+    "subtype": subtype,
     "result": result,
 }, sys.stdout)
 ' "$out" "$fallback" "$RESULT_MAX_CHARS" >"$tmp"
@@ -290,7 +297,7 @@ cmd_run() {
 
   local tmp
   tmp="$(mktemp "$B/build.json.XXXXXX")"
-  python3 -c 'import json, sys; json.dump({"state": "EN_COURS", "session_id": None, "num_turns": None, "total_cost_usd": None, "is_error": None, "result": ""}, sys.stdout)' >"$tmp"
+  python3 -c 'import json, sys; json.dump({"state": "EN_COURS", "session_id": None, "num_turns": None, "total_cost_usd": None, "is_error": None, "subtype": None, "result": ""}, sys.stdout)' >"$tmp"
   mv -f "$tmp" "$B/build.json"
 
   local self

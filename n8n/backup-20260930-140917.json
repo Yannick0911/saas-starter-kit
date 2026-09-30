@@ -1,0 +1,830 @@
+[
+  {
+    "updatedAt": "2026-09-30T12:24:41.000Z",
+    "createdAt": "2026-09-26T05:24:10.644Z",
+    "id": "e9etqIVggR1SRJ0X",
+    "name": "My workflow",
+    "description": null,
+    "active": true,
+    "isArchived": false,
+    "nodes": [
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.manualTrigger",
+        "typeVersion": 1,
+        "position": [
+          1856,
+          -96
+        ],
+        "id": "89e64853-217e-44ab-92f1-2d6241be8d4f",
+        "name": "When clicking ‘Execute workflow’"
+      },
+      {
+        "parameters": {
+          "resource": "databasePage",
+          "operation": "getAll",
+          "dataSourceId": {
+            "__rl": true,
+            "value": "45d5f159-07dc-4f7a-a400-3567d2056dcb",
+            "mode": "list",
+            "cachedResultName": "Prospection_Tracker_2026",
+            "cachedResultUrl": "https://app.notion.com/p/7568020453e94c6485c0e1a063d4f85e"
+          },
+          "filterType": "manual",
+          "filters": {
+            "conditions": [
+              {
+                "key": "Statut|select",
+                "condition": "equals",
+                "optionValue": "Pret pour construction"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.notion",
+        "typeVersion": 3,
+        "position": [
+          2080,
+          -96
+        ],
+        "id": "a909e33e-3140-4434-8ab7-55659f551d48",
+        "name": "Get many database pages",
+        "credentials": {
+          "notionApi": {
+            "id": "W68rOpuCc9hBtiVd",
+            "name": "Notion account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "d73ef612-6d34-4964-afe4-8df2fa19d45d",
+                "name": "slug",
+                "value": "={{ $json.name.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') }}",
+                "type": "string"
+              }
+            ]
+          },
+          "includeOtherFields": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.5,
+        "position": [
+          2448,
+          48
+        ],
+        "id": "b57f58c3-d41f-4a4c-8f57-ed8229a240e8",
+        "name": "Edit Fields"
+      },
+      {
+        "parameters": {
+          "mode": "runOnceForEachItem",
+          "jsCode": "const slug = $json.slug || '';\nif (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 60) {\n  throw new Error('Slug invalide: ' + JSON.stringify(String(slug).slice(0, 60)));\n}\n\n// Origine sure: http(s) + nom de domaine uniquement (pas de port, pas d'identifiants, pas d'IP)\nconst ORIGIN_RE = /^(https?):\\/\\/((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z]{2,24})(?=$|[\\/?#])/i;\nfunction safeOrigin(raw) {\n  const m = String(raw || '').trim().match(ORIGIN_RE);\n  return m ? m[1].toLowerCase() + '://' + m[2].toLowerCase() : null;\n}\n\nconst text = String($json.property_inspiration || '');\nconst found = (text.match(/https?:\\/\\/[^\\s)\\]\"'<>]+/g) || []).map(u => u.replace(/[.,;:!?]+$/, ''));\nconst inspiration_urls = Array.from(new Set(found.map(safeOrigin).filter(Boolean))).slice(0, 5);\nif (text.trim() && inspiration_urls.length === 0) {\n  throw new Error(\"Aucune URL d'inspiration valide trouvee dans property_inspiration\");\n}\n\nconst rawClient = String($json.property_site_web_actuel || '').trim();\nconst client_site = rawClient ? safeOrigin(rawClient) : null;\nif (rawClient && !client_site) {\n  throw new Error('Site actuel invalide: ' + JSON.stringify(rawClient.slice(0, 80)));\n}\n\nreturn { ...$json, inspiration_urls, client_site };"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2672,
+          48
+        ],
+        "id": "cbce72c2-51f8-46f7-9eec-9b68223f39d5",
+        "name": "Code in JavaScript"
+      },
+      {
+        "parameters": {
+          "authentication": "privateKey",
+          "command": "=\"$HOME/dev/saas-starter-kit/tools/n8n-init-project.sh\" \"{{ $json.slug }}\""
+        },
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1,
+        "position": [
+          2896,
+          48
+        ],
+        "id": "0fee63ea-009f-41fa-b2a8-93a97d5d0284",
+        "name": "Execute a command",
+        "credentials": {
+          "sshPrivateKey": {
+            "id": "7Fok34uB6bxg6gJO",
+            "name": "SSH Private Key account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "const d = $('Code in JavaScript').item.json;\nconst brief = {\n  entreprise: d.name,\n  secteur: d.property_secteur,\n  identite: d.property_identite,\n  argument: d.property_argument\n};\nreturn [{\n  json: {\n    slug: d.slug,\n    brief_b64: Buffer.from(JSON.stringify(brief)).toString('base64')\n  }\n}];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          3120,
+          -48
+        ],
+        "id": "b3caef39-5f99-4613-a434-96896de10261",
+        "name": "Prepare Brief"
+      },
+      {
+        "parameters": {
+          "authentication": "privateKey",
+          "command": "=printf '%s' \"{{ $json.brief_b64 }}\" > /tmp/brief_akoula.b64 && wc -c /tmp/brief_akoula.b64 && \"$HOME/dev/saas-starter-kit/tools/n8n-build.sh\" write-brief \"{{ $json.slug }}\" < /tmp/brief_akoula.b64"
+        },
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1,
+        "position": [
+          3344,
+          -48
+        ],
+        "id": "ccb682cd-ff1c-4305-a7e9-1de2d511088e",
+        "name": "Write Brief",
+        "credentials": {
+          "sshPrivateKey": {
+            "id": "7Fok34uB6bxg6gJO",
+            "name": "SSH Private Key account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "privateKey",
+          "command": "=\"$HOME/dev/saas-starter-kit/tools/n8n-extract-inputs.sh\" start \"{{ $('Code in JavaScript').item.json.slug }}\" \"{{ $('Code in JavaScript').item.json.client_site || '-' }}\"{{ $('Code in JavaScript').item.json.inspiration_urls.map(u => ' \"' + u + '\"').join('') }}"
+        },
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1,
+        "position": [
+          3120,
+          144
+        ],
+        "id": "ffa27609-58b2-43a3-8f5c-ec8717ff9e67",
+        "name": "Execute a command1",
+        "credentials": {
+          "sshPrivateKey": {
+            "id": "7Fok34uB6bxg6gJO",
+            "name": "SSH Private Key account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "privateKey",
+          "command": "=\"$HOME/dev/saas-starter-kit/tools/n8n-extract-inputs.sh\" wait \"{{ $('Code in JavaScript').item.json.slug }}\" 900"
+        },
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1,
+        "position": [
+          3344,
+          144
+        ],
+        "id": "4b0611bd-ad3a-48f7-a93b-98bdd49bea5b",
+        "name": "Execute a command2",
+        "credentials": {
+          "sshPrivateKey": {
+            "id": "7Fok34uB6bxg6gJO",
+            "name": "SSH Private Key account"
+          }
+        }
+      },
+      {
+        "parameters": {},
+        "type": "n8n-nodes-base.merge",
+        "typeVersion": 3.2,
+        "position": [
+          3568,
+          48
+        ],
+        "id": "20ab4ff5-96ef-43d4-b6dd-629e02b07c0f",
+        "name": "Merge"
+      },
+      {
+        "parameters": {
+          "jsCode": "const raw = $input.all()[1].json.stdout;\nconst data = JSON.parse(raw);\nconst client = data.items.find(i => i.type === 'client' && i.status === 'OK');\nconst inspirations = data.items.filter(i => i.type === 'inspiration' && i.status === 'OK');\nif (!client) throw new Error('Aucun site client valide extrait - build annule');\nif (inspirations.length === 0) throw new Error('Aucune inspiration valide extraite - build annule');\nreturn [{\n  json: {\n    slug: $('Code in JavaScript').item.json.slug,\n    client_dir: client.dir,\n    insp_dirs: inspirations.map(i => i.dir).join(' ')\n  }\n}];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          3792,
+          48
+        ],
+        "id": "2b9a0520-4f63-4e04-aebf-923bd0636fa4",
+        "name": "Parse Extraction"
+      },
+      {
+        "parameters": {
+          "authentication": "privateKey",
+          "command": "=client_file=\"$(ls {{ $json.client_dir }}/CONTENU_*.md 2>/dev/null | head -n1)\"; if [ -z \"$client_file\" ]; then echo \"ERREUR: rapport client introuvable\" >&2; exit 1; fi; blueprints=\"\"; for d in {{ $json.insp_dirs }}; do f=\"$(ls $d/*_BLUEPRINT.md 2>/dev/null | head -n1)\"; [ -n \"$f\" ] && blueprints=\"$blueprints $f\"; done; if [ -z \"$blueprints\" ]; then echo \"ERREUR: aucun blueprint trouve\" >&2; exit 1; fi; \"$HOME/dev/saas-starter-kit/tools/n8n-build.sh\" run \"{{ $json.slug }}\" \"$client_file\" $blueprints"
+        },
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1,
+        "position": [
+          4016,
+          48
+        ],
+        "id": "6c9db42d-3fd9-4ced-a98c-942000e63245",
+        "name": "Launch Build",
+        "credentials": {
+          "sshPrivateKey": {
+            "id": "7Fok34uB6bxg6gJO",
+            "name": "SSH Private Key account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "authentication": "privateKey",
+          "command": "=\"$HOME/dev/saas-starter-kit/tools/n8n-build.sh\" wait \"{{ $('Code in JavaScript').item.json.slug }}\" 10800"
+        },
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1,
+        "position": [
+          4240,
+          48
+        ],
+        "id": "952f8d19-d87b-41e8-93b4-08bce87e32a5",
+        "name": "Wait Build",
+        "credentials": {
+          "sshPrivateKey": {
+            "id": "7Fok34uB6bxg6gJO",
+            "name": "SSH Private Key account"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "minutes",
+                "minutesInterval": 15
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.4,
+        "position": [
+          1856,
+          -300
+        ],
+        "id": "e4d41e6a-ffff-472f-ace4-6826ff6d987e",
+        "name": "Schedule Trigger"
+      },
+      {
+        "parameters": {
+          "maxItems": 1
+        },
+        "type": "n8n-nodes-base.limit",
+        "typeVersion": 1,
+        "position": [
+          2256,
+          -300
+        ],
+        "id": "9cb58239-3839-451e-ad93-dc50a1a5db34",
+        "name": "Limit"
+      },
+      {
+        "parameters": {
+          "resource": "databasePage",
+          "operation": "update",
+          "pageId": {
+            "__rl": true,
+            "value": "={{ $json.id }}",
+            "mode": "id"
+          },
+          "propertiesUi": {
+            "propertyValues": [
+              {
+                "key": "Statut|select",
+                "selectValue": "En construction"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.notion",
+        "typeVersion": 3,
+        "position": [
+          2448,
+          -300
+        ],
+        "id": "9ac317c7-d410-4b52-bcb5-604b8e03295b",
+        "name": "Statut En construction",
+        "credentials": {
+          "notionApi": {
+            "id": "W68rOpuCc9hBtiVd",
+            "name": "Notion account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "jsCode": "const r = $input.first().json;\nconst src = $('Code in JavaScript').first().json;\nlet st = null, parseErr = '';\ntry { st = JSON.parse(String(r.stdout || '').trim()); } catch (e) { parseErr = e.message; }\nlet message = '';\nif (!st) message = 'etat du build illisible (code SSH ' + r.code + ') : ' + (r.error || parseErr || String(r.stderr || '').slice(-300));\nelse if (st.state !== 'TERMINE') message = 'build toujours ' + st.state + ' a la fin de l attente (plafond 10800 s)';\nelse if (!st.session_id) message = 'build en erreur sans session : ' + String(st.result || '').slice(0, 800);\nelse if (st.is_error) message = 'build termine en erreur : ' + String(st.result || '').slice(0, 800);\nreturn [{ json: {\n  slug: src.slug,\n  page_id: src.id,\n  session_id: st && st.session_id ? st.session_id : null,\n  is_error: st ? st.is_error : null,\n  build_ok: !!(st && st.state === 'TERMINE' && st.session_id && !st.is_error),\n  go_porte1: !!(st && st.state === 'TERMINE' && st.session_id),\n  num_turns: st ? st.num_turns : null,\n  total_cost_usd: st ? st.total_cost_usd : null,\n  message,\n} }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          4464,
+          48
+        ],
+        "id": "fbd61e59-49a5-41a2-8346-3479d9927512",
+        "name": "Check Build"
+      },
+      {
+        "parameters": {
+          "authentication": "privateKey",
+          "command": "=grep -oE '\"dev\": *\"[^\"]*\"' \"$HOME/dev/{{ $('Check Build').first().json.slug }}/package.json\" 2>/dev/null | grep -oE '(-p|--port)[ =]?[0-9]+' | grep -oE '[0-9]+' | head -n1"
+        },
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1,
+        "position": [
+          4688,
+          48
+        ],
+        "id": "d1a889f2-e257-4dca-927d-f00da0d130b0",
+        "name": "Infos projet",
+        "credentials": {
+          "sshPrivateKey": {
+            "id": "7Fok34uB6bxg6gJO",
+            "name": "SSH Private Key account"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "combinator": "and",
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 3
+            },
+            "conditions": [
+              {
+                "id": "6d3ecdf3-f773-4abe-9d6f-651dc32f4846",
+                "leftValue": "={{ $('Check Build').first().json.go_porte1 ? 'oui' : 'non' }}",
+                "rightValue": "oui",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals"
+                }
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.3,
+        "position": [
+          4912,
+          48
+        ],
+        "id": "80eedf7e-b458-4cdf-991d-9bc30e506803",
+        "name": "Build OK ?"
+      },
+      {
+        "parameters": {
+          "authentication": "privateKey",
+          "command": "=\"$HOME/dev/saas-starter-kit/tools/n8n-porte1.sh\" start \"{{ $('Check Build').first().json.slug }}\" \"{{ $('Check Build').first().json.session_id }}\""
+        },
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1,
+        "position": [
+          5136,
+          -96
+        ],
+        "id": "0b3ae31b-6d07-4634-b805-b69a335c855b",
+        "name": "Porte 1 Start",
+        "credentials": {
+          "sshPrivateKey": {
+            "id": "7Fok34uB6bxg6gJO",
+            "name": "SSH Private Key account"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "authentication": "privateKey",
+          "command": "=\"$HOME/dev/saas-starter-kit/tools/n8n-porte1.sh\" wait \"{{ $('Check Build').first().json.slug }}\" 10800"
+        },
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1,
+        "position": [
+          5360,
+          -96
+        ],
+        "id": "249a00bd-4777-4292-a121-869ab980ebb1",
+        "name": "Porte 1 Wait",
+        "credentials": {
+          "sshPrivateKey": {
+            "id": "7Fok34uB6bxg6gJO",
+            "name": "SSH Private Key account"
+          }
+        },
+        "onError": "continueRegularOutput"
+      },
+      {
+        "parameters": {
+          "jsCode": "const b = $('Check Build').first().json;\nconst port = String($('Infos projet').first().json.stdout || '').trim() || 'inconnu';\nlet porte1 = null, porte1Msg = 'non lancee (build en echec)';\nif (b.go_porte1) {\n  let start = null, wait = null;\n  try { start = $('Porte 1 Start').first().json; } catch (e) {}\n  try { wait = $('Porte 1 Wait').first().json; } catch (e) {}\n  if (!start || start.code !== 0) {\n    porte1Msg = 'demarrage en echec : ' + String((start && (start.error || start.stderr || start.stdout)) || 'inconnu').slice(0, 300);\n  } else {\n    try { porte1 = JSON.parse(String((wait && wait.stdout) || '').trim()); } catch (e) { porte1 = null; }\n    if (!porte1) porte1Msg = 'etat Porte 1 illisible';\n    else if (porte1.state !== 'TERMINE') porte1Msg = 'toujours ' + porte1.state + ' apres 10800 s';\n    else porte1Msg = porte1.porte1 + ' en ' + porte1.attempts + ' tentative(s)' + (porte1.details ? ' : ' + String(porte1.details).slice(0, 600) : '');\n  }\n}\nconst ok = b.build_ok && porte1 && porte1.state === 'TERMINE' && porte1.porte1 === 'VALIDEE';\nconst statut = ok ? 'A valider' : 'Bloque technique';\nconst lines = [\n  'Pipeline n8n - ' + new Date().toISOString(),\n  'Statut : ' + statut,\n  'Projet : ~/dev/' + b.slug,\n  'Lancement : cd ~/dev/' + b.slug + ' && pnpm dev (port ' + port + ')',\n  'Build : ' + (b.build_ok ? 'OK' : 'ECHEC - ' + b.message),\n  'Cout total : ' + (b.total_cost_usd != null ? b.total_cost_usd + ' USD' : 'inconnu') + ' | Tours : ' + (b.num_turns != null ? b.num_turns : 'inconnu'),\n  'Porte 1 : ' + porte1Msg,\n];\nreturn [{ json: { page_id: b.page_id, statut, resume: lines.join('\\n').slice(0, 1900) } }];"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          5584,
+          48
+        ],
+        "id": "978b9058-a33f-4cd2-8b7b-20179cdfdc35",
+        "name": "Resume Final"
+      },
+      {
+        "parameters": {
+          "resource": "block",
+          "operation": "append",
+          "blockId": {
+            "__rl": true,
+            "value": "={{ $('Resume Final').first().json.page_id }}",
+            "mode": "id"
+          },
+          "blockUi": {
+            "blockValues": [
+              {
+                "type": "paragraph",
+                "textContent": "={{ $('Resume Final').first().json.resume }}"
+              }
+            ]
+          }
+        },
+        "type": "n8n-nodes-base.notion",
+        "typeVersion": 3,
+        "position": [
+          5808,
+          48
+        ],
+        "id": "b64805ec-4c03-4fc2-86e5-ffee98c2ba88",
+        "name": "Resume dans la page",
+        "credentials": {
+          "notionApi": {
+            "id": "W68rOpuCc9hBtiVd",
+            "name": "Notion account"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "resource": "databasePage",
+          "operation": "update",
+          "pageId": {
+            "__rl": true,
+            "value": "={{ $('Resume Final').first().json.page_id }}",
+            "mode": "id"
+          },
+          "propertiesUi": {
+            "propertyValues": [
+              {
+                "key": "Statut|select",
+                "selectValue": "={{ $('Resume Final').first().json.statut }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.notion",
+        "typeVersion": 3,
+        "position": [
+          6032,
+          48
+        ],
+        "id": "2465b04e-e7db-4ab3-8e77-5f66c9550d7b",
+        "name": "Statut final",
+        "credentials": {
+          "notionApi": {
+            "id": "W68rOpuCc9hBtiVd",
+            "name": "Notion account"
+          }
+        }
+      }
+    ],
+    "connections": {
+      "When clicking ‘Execute workflow’": {
+        "main": [
+          [
+            {
+              "node": "Get many database pages",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Get many database pages": {
+        "main": [
+          [
+            {
+              "node": "Limit",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Edit Fields": {
+        "main": [
+          [
+            {
+              "node": "Code in JavaScript",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Code in JavaScript": {
+        "main": [
+          [
+            {
+              "node": "Execute a command",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Execute a command": {
+        "main": [
+          [
+            {
+              "node": "Prepare Brief",
+              "type": "main",
+              "index": 0
+            },
+            {
+              "node": "Execute a command1",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Execute a command1": {
+        "main": [
+          [
+            {
+              "node": "Execute a command2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Execute a command2": {
+        "main": [
+          [
+            {
+              "node": "Merge",
+              "type": "main",
+              "index": 1
+            }
+          ]
+        ]
+      },
+      "Prepare Brief": {
+        "main": [
+          [
+            {
+              "node": "Write Brief",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Write Brief": {
+        "main": [
+          [
+            {
+              "node": "Merge",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Merge": {
+        "main": [
+          [
+            {
+              "node": "Parse Extraction",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Parse Extraction": {
+        "main": [
+          [
+            {
+              "node": "Launch Build",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Launch Build": {
+        "main": [
+          [
+            {
+              "node": "Wait Build",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Schedule Trigger": {
+        "main": [
+          [
+            {
+              "node": "Get many database pages",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Limit": {
+        "main": [
+          [
+            {
+              "node": "Statut En construction",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Statut En construction": {
+        "main": [
+          [
+            {
+              "node": "Edit Fields",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Wait Build": {
+        "main": [
+          [
+            {
+              "node": "Check Build",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Check Build": {
+        "main": [
+          [
+            {
+              "node": "Infos projet",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Infos projet": {
+        "main": [
+          [
+            {
+              "node": "Build OK ?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Build OK ?": {
+        "main": [
+          [
+            {
+              "node": "Porte 1 Start",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "Resume Final",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Porte 1 Start": {
+        "main": [
+          [
+            {
+              "node": "Porte 1 Wait",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Porte 1 Wait": {
+        "main": [
+          [
+            {
+              "node": "Resume Final",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Resume Final": {
+        "main": [
+          [
+            {
+              "node": "Resume dans la page",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "Resume dans la page": {
+        "main": [
+          [
+            {
+              "node": "Statut final",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      }
+    },
+    "settings": {
+      "executionOrder": "v1",
+      "binaryMode": "separate"
+    },
+    "staticData": {
+      "node:Schedule Trigger": {
+        "recurrenceRules": [
+          null
+        ],
+        "recurrenceRuleSignatures": [
+          null
+        ]
+      }
+    },
+    "meta": {
+      "templateCredsSetupCompleted": true
+    },
+    "nodeGroups": [],
+    "pinData": {},
+    "versionId": "89466bb1-47e8-40d0-ae72-fbbdabf29f0d",
+    "activeVersionId": "89466bb1-47e8-40d0-ae72-fbbdabf29f0d",
+    "versionCounter": 83,
+    "triggerCount": 1,
+    "sourceWorkflowId": null,
+    "tags": [],
+    "shared": [
+      {
+        "updatedAt": "2026-09-26T05:24:10.648Z",
+        "createdAt": "2026-09-26T05:24:10.648Z",
+        "role": "workflow:owner",
+        "workflowId": "e9etqIVggR1SRJ0X",
+        "projectId": "y65QRaSivDUgKtsk",
+        "project": {
+          "updatedAt": "2026-06-29T07:23:18.865Z",
+          "createdAt": "2026-06-29T07:22:14.821Z",
+          "id": "y65QRaSivDUgKtsk",
+          "name": "Yannick SIca  <darkson0911@gmail.com>",
+          "type": "personal",
+          "icon": null,
+          "description": null,
+          "customTelemetryTags": [],
+          "creatorId": "8cbc2057-e05d-48fd-b56a-15483cdae66c"
+        }
+      }
+    ],
+    "versionMetadata": {
+      "name": null,
+      "description": null
+    }
+  }
+]
