@@ -90,8 +90,19 @@ run_attempt() {
     rc=$?
   fi
   if (( rc != 0 )); then
+    local reason
+    reason="$(python3 -c '
+import json, sys
+raw = sys.stdin.read()
+try:
+    d = json.loads(raw)
+    msg = d.get("result") or "; ".join(d.get("errors") or []) or d.get("subtype") or ""
+except Exception:
+    msg = raw.strip()
+print(str(msg)[:300])
+' <<<"$out" 2>/dev/null || true)"
     ATT_PORTE1="ECHEC"
-    ATT_DETAILS="echec technique : claude a quitte avec le code $rc (tentative $attempt)"
+    ATT_DETAILS="echec technique : claude a quitte avec le code $rc (tentative $attempt)${reason:+ : $reason}"
     echo "tentative $attempt: $ATT_DETAILS" >&2
     return 0
   fi
