@@ -155,11 +155,19 @@ Pour les visuels et photos manquants : le client n'\''a pas encore fourni
 d'\''images et ce projet est un PoC avant tout contact client. Utilise une
 banque d'\''images libres de droit (Unsplash, via UNSPLASH_ACCESS_KEY si
 elle est presente dans l'\''environnement) et/ou `impeccable generate-image`
-(repli OpenAI via OPENAI_API_KEY si elle est presente). Si aucune des
-deux cles n'\''est disponible, utilise du visuel programmatique (formes,
-degrades, motifs generatifs en CSS/SVG) plutot que d'\''inventer une
-source d'\''image non autorisee. N'\''utilise JAMAIS une recherche
-d'\''images generique (Google Images ou equivalent).
+(repli OpenAI via OPENAI_API_KEY si elle est presente). Sans cle, tu
+peux aussi telecharger des photos Unsplash par identifiant, sans API :
+curl -fsSL -o public/images/<nom>.jpg "https://images.unsplash.com/<photo-id>?q=80&w=<largeur>&auto=format&fit=crop"
+(jamais plus.unsplash.com, reserve aux photos payantes). Un identifiant
+peut ne pas exister ou ne pas correspondre au sujet : curl -f doit
+reussir, puis ouvre chaque image avec Read et remplace celles qui sont
+hors sujet ; liste les photos retenues (identifiant, URL) dans
+PROJECT_STATUS.md. Ne nomme jamais une variable de boucle `path` (sous
+zsh elle ecrase PATH). Si aucune de ces sources ne donne d'\''image
+exploitable, utilise du visuel programmatique (formes, degrades, motifs
+generatifs en CSS/SVG) plutot que d'\''inventer une source d'\''image non
+autorisee. N'\''utilise JAMAIS une recherche d'\''images generique (Google
+Images ou equivalent).
 5. Verification et livraison. TDD, lint, et `pnpm build` qui passe (les
    polices Google sont desormais autorisees par le sandbox). Commits
    atomiques avec un titre clair.

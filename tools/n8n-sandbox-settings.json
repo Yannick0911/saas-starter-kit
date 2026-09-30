@@ -12,7 +12,7 @@
     "enabled": true,
     "failIfUnavailable": true,
     "allowUnsandboxedCommands": false,
-    "network": { "allowedDomains": ["registry.npmjs.org", "fonts.googleapis.com", "fonts.gstatic.com", "api.openai.com", "api.unsplash.com"] },
+    "network": { "allowedDomains": ["registry.npmjs.org", "fonts.googleapis.com", "fonts.gstatic.com", "api.openai.com", "api.unsplash.com", "images.unsplash.com"] },
     "filesystem": {
       "denyRead": ["~/"],
       "allowRead": ["~/dev/extractions", "~/.impeccable/bin", "~/.nvm", "~/.local/bin", "~/.local/lib/node_modules/pnpm", "~/.local/lib/python3.12/site-packages", "~/.cache/pre-commit"]
