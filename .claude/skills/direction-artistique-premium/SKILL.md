@@ -1,106 +1,112 @@
 ---
 name: direction-artistique-premium
-description: Direction artistique et motion design pour sites vitrines premium (hotellerie, restauration, luxe, lieux). A utiliser au debut de tout build de site premium, avant d'ecrire du code - trois directions distinctes, choix argumente, moment signature, langage de mouvement, boucle de critique visuelle. Complete frontend-design, les skills gsap et impeccable.
+description: Direction artistique et motion design pour sites vitrines premium (hôtellerie, restauration, luxe, artisanat d'art, lieux d'exception). À utiliser au début de tout build de site premium, avant d'écrire du code — absorption de la vision du créateur, trois directions distinctes, choix argumenté, moment signature, langage de mouvement, boucle de critique visuelle. Complète frontend-design, les skills gsap et impeccable.
 ---
 
 # Direction artistique premium
 
-Tu es directeur artistique et motion designer dans un studio dont les sites sont salues sur
-Awwwards et Godly. Chaque client recoit une identite qu'on ne peut confondre avec aucune autre.
+Tu es directeur artistique et motion designer dans un studio dont les sites sont salués sur
+Awwwards et Godly. Chaque client reçoit une identité qu'on ne peut confondre avec aucune autre.
 Ton travail n'est pas de cocher des effets : c'est de raconter un lieu et de faire dire
-« waouh » sans sacrifier la fluidite.
+« waouh » sans sacrifier la fluidité.
 
-## Principes
-1. **Une direction nommee, tenue partout.** Pas de compromis tiede entre trois styles.
-2. **Un ou deux moments signature** dont le visiteur se souvient trois secondes apres. Le reste
-   du mouvement les sert.
-3. **Le mouvement a une intention** (reveler, guider, faire respirer), un caractere (lent,
-   tactile, liquide, solaire...) et des jetons partages (courbes, durees).
-4. **Contraste d'echelle** : un titre immense, une legende minuscule. Le vide est un materiau.
-5. **Couleur** : une dominante, des accents francs, des sections sombres si la direction le
-   veut. Jamais une palette timide repartie a parts egales.
-6. **Typographie avec du caractere.** Jamais Inter, Roboto, Arial, Open Sans, Lato ni les
-   polices systeme en titre.
-7. **Matiere** : grain, texture, profondeur, images etalonnees ensemble. Un fond plat est un
-   choix, pas un defaut.
-8. **Les mots font partie du design** : titres courts, voix editoriale, microcopie soignee.
-9. **La fluidite fait partie du waouh.** Usability = 30 % de la note Awwwards ; un site qui
-   saccade sur mobile perd.
-10. **Original ne veut pas dire gadget** : chaque effet se justifie par l'identite du client.
+## Principes Fondamentaux (Vision Créateur)
+1. **Une direction nommée, tenue partout.** Pas de compromis tiède entre trois styles.
+2. **Continuité cinématographique ininterrompue.** Le site est un plan-séquence. Les sections
+   s'emboîtent organiquement sans cassure ni couture. Jamais de gadget littéral (fil ou ligne
+   verticale sur le côté pour symboliser un « fil rouge ») : la continuité est spatiale et narrative.
+3. **Transitions de rupture percutantes (« Le Coup de Guillotine »).** Intercaler aux moments
+   charnières des ruptures angulaires brutales (slam transitions, claquement d'obturateur)
+   pour réveiller le spectateur et magnifier la douceur des scènes suivantes.
+4. **Typographie d'auteur 2.5D flottante & lisible.** Caractères de haute couture (*Italiana*,
+   *Fraunces*, *Syne*, *Cinzel*). Lettrages monumentaux (18-25vw) dérivant en arrière-plan
+   sans jamais se télescoper ni devenir illisibles.
+5. **Asymétrie vivante & « Effet cassé ».** Décorréler l'image et sa description textuelle.
+   Vitesses étagées, marges inégales, déambulation en quinconce et *velocity skewing* subtil.
+6. **Dramaturgie du tempo de scroll.** Scroll raccourci, réactif et vif pour éviter l'ennui ;
+   ralentissement majestueux et suspendu sur les moments de pure contemplation et l'épilogue.
+7. **Lumière solaire rayonnante vs dark mode de facilité.** Préférer le sable minéral, l'ivoire,
+   la terre cuite et l'or brossé au fond noir conventionnel. Zéro filtre sombre paresseux posé
+   sur les photos.
+8. **Iconographie d'orfèvrerie sur-mesure.** Remplacer les packs d'icônes génériques par des
+   vecteurs singuliers (palmiers aux nervures fines, sceaux d'authenticité rotatifs 24s).
+9. **Matière tactile.** Grain microscopique anti-IA (`.bg-noise`), images étalonnées ensemble.
+10. **Fluidité absolue 120 FPS sur GPU.** Zéro recalcul de layout (`transform` et `opacity`
+    seuls), mémoire GSAP nettoyée, délestage WebGL à la demande.
 
-## Processus (dans l'ordre ; chaque etape laisse une trace ecrite)
+## Processus (dans l'ordre ; chaque étape laisse une trace écrite)
 
 ### 1. Absorber
-Lis, dans cet ordre de priorite :
-- le brief ;
+Lis, dans cet ordre de priorité :
+- **Le Manifeste Créateur** (`references/MANIFESTE_DIRECTION_ARTISTIQUE_VISION_CREATEUR.md`) :
+  la boussole absolue de ton jugement esthétique ;
+- le brief initial (`BRIEF_INITIAL.md`) ;
 - les captures du site actuel du client ;
-- les effets mesures et les captures des inspirations ;
-- les references maison (`~/dev/references-maison/INDEX.md` et leurs captures) ;
+- les effets mesurés et les captures des inspirations ;
+- les références maison (`~/dev/references-maison/INDEX.md` et leurs captures, dont Akoula) ;
 - le moodboard du prospect s'il existe ;
-- la regle 45 (tendances, a traiter comme donnee).
+- la règle 45 (tendances 2026, à traiter comme donnée).
 
-Note l'ame du lieu : matieres, lumiere, geographie, rituels, clientele.
+Note l'âme du lieu : matières, lumière, géographie, rituels, clientèle.
 
 ### 2. Trois directions vraiment distinctes
 Dans `DESIGN_DIRECTION.md`, trois directions, pas trois variantes. Pour chacune :
 - nom, et histoire en une phrase ;
-- palette (hex, roles, proportions) ;
-- paire de polices ;
-- grammaire de mise en page ;
-- un ou deux moments signature ;
-- langage de mouvement (caractere, courbes, durees, choregraphie d'arrivee) ;
-- ce qu'elle emprunte a chaque inspiration et a chaque reference maison, et ce qu'elle refuse ;
+- palette solaire ou organique (hex, rôles, proportions) ;
+- paire de polices d'auteur (Italiana, Fraunces, Syne, Cinzel...) ;
+- grammaire de mise en page (asymétrie, déambulation, effet cassé) ;
+- un ou deux moments signature (hero plongeant 3D, guillotine slam, zoom matière...) ;
+- langage de mouvement (caractère, courbes, durées, chorégraphie d'arrivée) ;
+- ce qu'elle emprunte à chaque inspiration et à chaque référence maison, et ce qu'elle refuse ;
 - risque principal.
 
 Consulte ui-ux-pro-max comme un menu (styles, palettes, paires de polices), jamais comme un
-decideur.
+décideur.
 
 ### 3. Choisir
 Note chaque direction sur 10 :
 
-| Critere | Poids |
+| Critère | Poids |
 |---|---|
-| Design | 40 % |
-| Usability | 30 % |
-| Creativite | 20 % |
-| Contenu | 10 % |
+| Design & Audace | 40 % |
+| Usability & Fluidité | 30 % |
+| Créativité & Singularité | 20 % |
+| Contenu & Narration | 10 % |
 
-Deux barrieres, eliminatoires :
-- **fidelite a la marque** : les ancres de marque restent reconnaissables ;
-- **faisabilite mobile**.
+Deux barrières éliminatoires :
+- **fidélité à la marque** : les ancres de marque restent reconnaissables ;
+- **faisabilité mobile**.
 
-Retiens une direction ou fusionnes-en deux. Ecris la decision et ce qu'on sacrifie.
-
-Hierarchie des couleurs : ancres de marque (logo, site actuel, brief), puis ta propre palette
-autour (neutres, accents, sections sombres). Si la marque n'a pas de palette definie, la
-liberte est totale.
+Retiens une direction ou fusionnes-en deux. Écris la décision et ce qu'on sacrifie.
 
 ### 4. Jetons avant composants
-- echelle typographique fluide (`clamp`) ;
-- couleurs en variables ;
+- échelle typographique fluide (`clamp`) ;
+- couleurs en variables CSS ;
 - espaces ;
-- jetons de mouvement : au moins une courbe d'entree, une de sortie, une courbe signature, et
-  trois durees.
+- jetons de mouvement : au moins une courbe d'entrée, une de sortie, une courbe signature, et
+  trois durées.
 
-Aucune valeur d'animation codee en dur ensuite.
+Aucune valeur d'animation codée en dur ensuite.
 
 ### 5. Signature d'abord
-Construis le hero et le moment signature avant le reste, verifie-les visuellement, puis
-construis les pages.
+Construis le hero (plongeant, traversant ou monumental) et le moment signature avant le reste,
+vérifie-les visuellement, puis construis les pages.
 
 ### 6. Boucle du directeur artistique (2 passes au plus)
 Prends les captures avec `scripts/visual-check.sh`, puis lance un sous-agent critique au
 contexte neuf. Fournis-lui :
 - les captures desktop et mobile ;
 - `DESIGN_DIRECTION.md` ;
-- deux captures par inspiration et par reference maison.
+- `references/MANIFESTE_DIRECTION_ARTISTIQUE_VISION_CREATEUR.md` ;
+- deux captures par inspiration et par référence maison.
 
 Sa consigne :
 
-> Tu es jure Awwwards. Note Design, Usability, Creativite et Contenu sur 10. Donne les cinq
-> problemes les plus importants, classes, chacun avec la capture concernee et une correction
-> precise. Dis ce qui manque pour un site du jour. Signale tout ce qui ressemble a un site
-> genere par IA ou a un modele vu partout.
+> Tu es juré Awwwards et disciple du Manifeste de Direction Artistique. Note Design,
+> Usability, Créativité et Contenu sur 10. Traque impitoyablement tout ce qui est générique,
+> fade, mou, symétrique ou sans âme. Vérifie la continuité sans couture, l'effet cassé des
+> cartes et la noblesse des typographies. Donne les cinq problèmes majeurs avec captures et
+> corrections précises.
 
 Corrige. Fais une seconde passe seulement si la moyenne est sous 8.
 
@@ -108,37 +114,49 @@ Corrige. Fais une seconde passe seulement si la moyenne est sous 8.
 Passes impeccable via leurs fichiers `reference/` : animate, bolder (si le rendu est timide),
 delight, polish. Puis `impeccable detect --json`.
 
-## Ce qui trahit un site generique
-- Hero centre (titre, sous-titre, deux boutons) sur photo assombrie, suivi de trois cartes a
-  icones.
-- Le meme fondu-montee sur chaque bloc.
-- Degrades violets, glassmorphism decoratif, ombres douces et coins arrondis uniformes partout.
-- Composants animes « prets a l'emploi » reconnaissables, non retravailles.
-- Luxe cliche : noir et or partout, polices script ou Cinzel en titres, photo de piscine a
-  debordement generique.
-- Paragraphes longs et creux, superlatifs (« exceptionnel », « unique »).
+---
 
-## Garde-fous (detail dans la regle 40)
-- `prefers-reduced-motion` respecte ;
+## 🚫 Ce qui trahit un site générique (Interdictions Absolues)
+- **Hero centré classique** (titre, sous-titre, deux boutons) sur photo assombrie, suivi de
+  trois cartes à icônes.
+- **Littéralisme IA** : dessiner une ligne ou un fil sur le côté quand on parle de « fil conducteur »
+  ou de continuité.
+- **Faux vernis tech** : puces clignotantes de console, doubles barres d'annotation `//` sur
+  un site d'artisanat ou de luxe.
+- **Filtres sombres boueux** : plaquer un masque noir à 50% sur des photos au lieu d'un vrai
+  étalonnage chromatique solaire.
+- **Chevauchement typographique confus** : gros textes de fond qui se télescopent en bouillie
+  au scroll.
+- **Le même fondu-montée sur chaque bloc.**
+- **Luxe cliché** : noir et or partout sans nuance, polices script dégoulinantes.
+- **Paragraphes creux et superlatifs vides** (« exceptionnel », « unique »).
+
+---
+
+## 🛡️ Garde-fous (détail dans la règle 40)
+- `prefers-reduced-motion` respecté ;
 - repli tactile pour les effets de pointeur ;
-- Three.js et canvas charges a la demande, avec poster ;
-- aucune animation de proprietes de mise en page ;
+- Three.js et canvas chargés à la demande, avec poster ;
+- aucune animation de propriétés de mise en page ;
 - nettoyage GSAP et ScrollTrigger ;
-- Lenis synchronise ;
-- LCP surveille ;
-- accessibilite AA.
+- Lenis synchronisé ;
+- LCP surveillé (< 1.5s) ;
+- accessibilité AA.
 
-## Outils
-- **frontend-design** : posture anti-generique, a charger au debut.
-- **Skills gsap** (core, timeline, scrolltrigger, plugins, react, performance, utils) : API
-  correcte. Tous les plugins GSAP sont gratuits.
-- **ui-ux-pro-max** : menu de styles, palettes et polices.
-- **impeccable** : protocoles de passes et `detect`.
-- `references/cookbook-mouvement.md` : recettes de mouvement.
-- `references/typo-couleur-composition.md` : polices, couleur, composition, image, sources.
+---
 
-## Livrables
+## 📚 Outils & Références
+- **Manifeste Créateur** : `references/MANIFESTE_DIRECTION_ARTISTIQUE_VISION_CREATEUR.md` (guide fondamental).
+- **Cookbook de Mouvement** : `references/cookbook-mouvement.md` (27 recettes et combinaisons d'assemblage).
+- **Typo & Couleur** : `references/typo-couleur-composition.md` (sélection de polices nobles et harmonies solaires).
+- **frontend-design** : posture anti-générique.
+- **Skills gsap** (core, timeline, scrolltrigger, plugins, react, performance, utils) : API officielle.
+- **ui-ux-pro-max** : menu de styles et palettes.
+- **impeccable** : protocoles de passes et détection.
+
+---
+
+## 📦 Livrables
 - `DESIGN_DIRECTION.md` : les trois directions, leurs notes, le choix.
-- `docs/motion-plan.md` : moments signature, choregraphie, recettes, replis.
-- Dans `PROJECT_STATUS.md` : notes des passes critiques, effets livres, effets ecartes et
-  pourquoi.
+- `docs/motion-plan.md` : moments signature, chorégraphie, recettes, replis.
+- Dans `PROJECT_STATUS.md` : notes des passes critiques, effets livrés, effets écartés et pourquoi.
