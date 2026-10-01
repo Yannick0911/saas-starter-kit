@@ -44,10 +44,21 @@ SERVER_PID=""
 cleanup() {
   if [ -n "$SERVER_PID" ]; then
     kill -TERM -"$SERVER_PID" 2>/dev/null || kill -TERM "$SERVER_PID" 2>/dev/null || true
+    # Attente bornée (au plus 4s) avant repli SIGKILL
+    for _ in {1..8}; do
+      if ! kill -0 "$SERVER_PID" 2>/dev/null; then break; fi
+      sleep 0.5
+    done
+    kill -KILL -"$SERVER_PID" 2>/dev/null || kill -KILL "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
   fi
 }
 trap cleanup EXIT INT TERM
+
+# Vérification préventive : le port doit être libre avant de lancer notre propre serveur
+if curl -s --max-time 2 "http://127.0.0.1:$PORT" >/dev/null 2>&1; then
+  echo "AVERTISSEMENT: Un service écoute déjà sur http://127.0.0.1:$PORT. Tentative de poursuite..." >&2
+fi
 
 echo "==> [visual-check] Démarrage du serveur sur le port $PORT..."
 if command -v setsid >/dev/null 2>&1; then
@@ -65,7 +76,7 @@ BASE_URL="http://127.0.0.1:$PORT"
 echo "==> [visual-check] En attente de $BASE_URL (max ${WAIT_MAX}s)..."
 
 while (( waited < WAIT_MAX )); do
-  status=$(curl -s -o /dev/null -w "%{http_code}" "$BASE_URL" 2>/dev/null || echo "000")
+  status=$(curl -s --max-time 5 -o /dev/null -w "%{http_code}" "$BASE_URL" 2>/dev/null || echo "000")
   if [[ "$status" =~ ^[23] ]]; then
     echo "==> [visual-check] Serveur prêt (HTTP $status après ${waited}s)"
     break
@@ -210,6 +221,19 @@ function discoverRoutes() {
       isMobile: true
     });
     const mobilePage = await mobileContext.newPage();
+
+    mobilePage.on("console", msg => {
+      if (msg.type() === "error") {
+        const text = msg.text();
+        if (!text.includes("favicon") && !text.includes("websocket") && !text.includes("hmr")) {
+          consoleErrors.push(`[mobile][${route}] ${text}`);
+        }
+      }
+    });
+
+    mobilePage.on("pageerror", err => {
+      consoleErrors.push(`[mobile][PAGEERROR][${route}] ${err.message}`);
+    });
 
     try {
       await mobilePage.goto(routeUrl, { waitUntil: "load", timeout: 15000 });
