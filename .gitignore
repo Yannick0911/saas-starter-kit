@@ -3,3 +3,4 @@ node_modules/
 .porte1/
 .visual-check/
 *.log
+__pycache__/
