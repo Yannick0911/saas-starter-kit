@@ -130,7 +130,7 @@ boucle critique 15 pour cent, images 5 pour cent, finition et verification 10 po
 Priorite des consignes : pour ce projet vitrine premium, l'\''ambition visuelle, l'\''originalite et
 le mouvement priment sur la sobriete de code (plugin ponytail, YAGNI) et sur la retenue de la
 regle 30. La sobriete s'\''applique a la logique et a la structure, pas aux effets.
-1. Absorber. Le Manifeste du Createur (.claude/skills/direction-artistique-premium/references/MANIFESTE_DIRECTION_ARTISTIQUE_VISION_CREATEUR.md) et BRIEF_INITIAL.md en entier ; dans .agents/rules/ : 00, 05, 25, 30, 35, 40 et 45
+1. Absorber. L'\''essence du Manifeste (.claude/skills/direction-artistique-premium/references/ESSENCE.md), manifeste.md et BRIEF_INITIAL.md en entier ; dans .agents/rules/ : 00, 05, 25, 30, 35, 40 et 45
    avant de coder, puis 10, 15 et 20 avant la verification finale. Pour chaque inspiration :
    <prefix>_EFFETS.md en entier, et au moins 6 captures de <prefix>_frames/ ouvertes avec Read.
    Dans le blueprint : les sections animation, @keyframes et transitions en entier, le reste

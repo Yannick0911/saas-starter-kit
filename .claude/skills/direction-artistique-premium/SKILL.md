@@ -31,15 +31,16 @@ Ton travail n'est pas de cocher des effets : c'est de raconter un lieu et de fai
 8. **Iconographie d'orfèvrerie sur-mesure.** Remplacer les packs d'icônes génériques par des
    vecteurs singuliers (palmiers aux nervures fines, sceaux d'authenticité rotatifs 24s).
 9. **Matière tactile.** Grain microscopique anti-IA (`.bg-noise`), images étalonnées ensemble.
-10. **Fluidité absolue 120 FPS sur GPU.** Zéro recalcul de layout (`transform` et `opacity`
-    seuls), mémoire GSAP nettoyée, délestage WebGL à la demande.
+10. **Budgets mesurables.** LCP ≤ 2,5 s, CLS ≤ 0,1, ≤ 5 tâches longues (> 50 ms), aucun chunk
+    Three.js sur mobile/reduced-motion/sans WebGL, aucun débordement à 390 px.
 
 ## Processus (dans l'ordre ; chaque étape laisse une trace écrite)
 
 ### 1. Absorber
 Lis, dans cet ordre de priorité :
-- **Le Manifeste Créateur** (`references/MANIFESTE_DIRECTION_ARTISTIQUE_VISION_CREATEUR.md`) :
-  la boussole absolue de ton jugement esthétique ;
+- `references/ESSENCE.md` d'abord (règles 0 et 0 bis, 7 principes, budgets, checklist) ;
+- `references/manifeste.md` ensuite (texte complet avec les 6 combinaisons d'agencement) ;
+- `~/dev/references-maison/LIVRES.md` (registre des derniers sites livrés, règle 0 bis anti-clone) ;
 - le brief initial (`BRIEF_INITIAL.md`) ;
 - les captures du site actuel du client ;
 - les effets mesurés et les captures des inspirations ;
@@ -146,7 +147,7 @@ delight, polish. Puis `impeccable detect --json`.
 ---
 
 ## 📚 Outils & Références
-- **Manifeste Créateur** : `references/MANIFESTE_DIRECTION_ARTISTIQUE_VISION_CREATEUR.md` (guide fondamental).
+- **Manifeste Créateur** : `references/ESSENCE.md` (résumé exécutif lu à chaque build) et `references/manifeste.md` (texte intégral).
 - **Cookbook de Mouvement** : `references/cookbook-mouvement.md` (27 recettes et combinaisons d'assemblage).
 - **Typo & Couleur** : `references/typo-couleur-composition.md` (sélection de polices nobles et harmonies solaires).
 - **frontend-design** : posture anti-générique.
