@@ -40,26 +40,33 @@ for f in "$kit"/.agents/rules/*.md; do
   fi
 done
 
-# --- Skill impeccable : fichiers texte/donnees copies par projet (petits), le
-# binaire scripts/bin/ (gros) ne l'est jamais, cf. impeccable_home_bin plus haut. ---
-while IFS= read -r -d '' f; do
-  rel=".claude/skills/impeccable/${f#"$impeccable_src"/}"
-  mkdir -p "$dir/$(dirname "$rel")"
-  if [[ ! -e "$dir/$rel" ]]; then
-    cp "$f" "$dir/$rel"
-    copied+=("$rel")
-  fi
-done < <(find "$impeccable_src" -path "$impeccable_src/scripts/bin" -prune -o -type f -print0)
+# --- Skills du kit : copies de facon idempotente par projet, le binaire scripts/bin/ (gros) exclu ---
+if [[ -d "$kit/.claude/skills" ]]; then
+  for skill_dir in "$kit/.claude/skills"/*; do
+    [[ -d "$skill_dir" ]] || continue
+    skill_name=$(basename "$skill_dir")
+    while IFS= read -r -d '' f; do
+      rel=".claude/skills/$skill_name/${f#"$skill_dir"/}"
+      mkdir -p "$dir/$(dirname "$rel")"
+      if [[ ! -e "$dir/$rel" ]]; then
+        cp "$f" "$dir/$rel"
+        copied+=("$rel")
+      fi
+    done < <(find "$skill_dir" -path "$skill_dir/scripts/bin" -prune -o -type f -print0)
+  done
+fi
 
 mkdir -p "$dir/.claude/agents"
-for f in "$impeccable_agents_src"/impeccable-*.md; do
-  [[ -e "$f" ]] || continue
-  rel=".claude/agents/$(basename "$f")"
-  if [[ ! -e "$dir/$rel" ]]; then
-    cp "$f" "$dir/$rel"
-    copied+=("$rel")
-  fi
-done
+if [[ -d "$kit/.claude/agents" ]]; then
+  for f in "$kit/.claude/agents"/*.md; do
+    [[ -e "$f" ]] || continue
+    rel=".claude/agents/$(basename "$f")"
+    if [[ ! -e "$dir/$rel" ]]; then
+      cp "$f" "$dir/$rel"
+      copied+=("$rel")
+    fi
+  done
+fi
 
 if [[ ! -x "$impeccable_home_bin" ]]; then
   # Le kit ne fournit pas scripts/bin/ (meme regle que par projet), donc rien a
