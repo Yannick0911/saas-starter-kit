@@ -51,7 +51,9 @@ Lis, dans cet ordre de priorité :
 Note l'âme du lieu : matières, lumière, géographie, rituels, clientèle.
 
 ### 2. Trois directions vraiment distinctes
-Dans `DESIGN_DIRECTION.md`, trois directions, pas trois variantes. Pour chacune :
+Dans `DESIGN_DIRECTION.md`, trois directions, pas trois variantes.
+Consulte `~/dev/references-maison/LIVRES.md` pour vérifier les derniers sites livrés et appliquer la règle 0 bis anti-clone (changer au moins 3 éléments sur 4).
+Pour chaque direction :
 - nom, et histoire en une phrase ;
 - palette solaire ou organique (hex, rôles, proportions) ;
 - paire de polices d'auteur (Italiana, Fraunces, Syne, Cinzel...) ;
@@ -98,7 +100,7 @@ Prends les captures avec `scripts/visual-check.sh`, puis lance un sous-agent cri
 contexte neuf. Fournis-lui :
 - les captures desktop et mobile ;
 - `DESIGN_DIRECTION.md` ;
-- `references/MANIFESTE_DIRECTION_ARTISTIQUE_VISION_CREATEUR.md` ;
+- `references/ESSENCE.md` et `references/manifeste.md` ;
 - deux captures par inspiration et par référence maison.
 
 Sa consigne :
@@ -114,6 +116,11 @@ Corrige. Fais une seconde passe seulement si la moyenne est sous 8.
 ### 7. Finition
 Passes impeccable via leurs fichiers `reference/` : animate, bolder (si le rendu est timide),
 delight, polish. Puis `impeccable detect --json`.
+
+À la fin du build, écris obligatoirement :
+- `docs/livre-fiche.json` (schéma : slug, date, polices, palette en hexadécimal, couleur_dominante, moments_signature, structure_hero, nom_direction) pour enregistrement automatique dans `LIVRES.md`.
+- `public/images/PROVENANCE.md` (une ligne par image : origine = client, Unsplash avec identifiant, ou générée par IA ; usage).
+  **Règle stricte** : une image générée par IA ne représente jamais les locaux réels du client comme s'ils existaient ; ce sont des visuels d'ambiance, signalés « illustratif » jusqu'à remplacement par les photos du client.
 
 ---
 
@@ -160,4 +167,6 @@ delight, polish. Puis `impeccable detect --json`.
 ## 📦 Livrables
 - `DESIGN_DIRECTION.md` : les trois directions, leurs notes, le choix.
 - `docs/motion-plan.md` : moments signature, chorégraphie, recettes, replis.
+- `docs/livre-fiche.json` : fiche structurée pour le registre anti-clone `LIVRES.md`.
+- `public/images/PROVENANCE.md` : traçabilité de chaque image (origine, licence, statut illustratif).
 - Dans `PROJECT_STATUS.md` : notes des passes critiques, effets livrés, effets écartés et pourquoi.
