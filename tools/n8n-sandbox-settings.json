@@ -19,7 +19,7 @@
     "network": { "allowedDomains": ["registry.npmjs.org", "fonts.googleapis.com", "fonts.gstatic.com", "images.unsplash.com"] },
     "filesystem": {
       "denyRead": ["~/"],
-      "allowRead": ["~/dev/extractions", "~/dev/saas-starter-kit/tools", "~/.cache/ms-playwright", "~/.impeccable/bin", "~/.nvm", "~/.local/bin", "~/.local/lib/node_modules/pnpm", "~/.local/lib/python3.12/site-packages", "~/.cache/pre-commit"]
+      "allowRead": ["~/dev/extractions", "~/dev/saas-starter-kit/tools", "~/.cache/ms-playwright", "~/.impeccable/bin", "~/.nvm", "~/.local/bin", "~/.local/lib/node_modules/pnpm", "~/.local/lib/python3.12/site-packages", "~/.cache/pre-commit", "~/dev/references-maison", "~/informations/moodboards"]
     },
     "credentials": {
       "files": [
