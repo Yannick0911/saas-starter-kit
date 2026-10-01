@@ -89,6 +89,13 @@ if [[ -f "$kit/tools/visual-check.sh" ]] && [[ ! -e "$dir/scripts/visual-check.s
   copied+=("scripts/visual-check.sh")
 fi
 
+# --- Script de controle objectif Porte 1 : copie tools/porte1-check.sh vers scripts/porte1-check.sh ---
+if [[ -f "$kit/tools/porte1-check.sh" ]] && [[ ! -e "$dir/scripts/porte1-check.sh" ]]; then
+  cp "$kit/tools/porte1-check.sh" "$dir/scripts/porte1-check.sh"
+  chmod +x "$dir/scripts/porte1-check.sh"
+  copied+=("scripts/porte1-check.sh")
+fi
+
 cd "$dir"
 [[ -d .git ]] || git init -q -b main
 

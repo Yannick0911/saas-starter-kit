@@ -1,0 +1,5 @@
+node_modules/
+.next/
+.porte1/
+.visual-check/
+*.log
