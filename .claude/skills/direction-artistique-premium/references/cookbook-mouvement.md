@@ -123,7 +123,13 @@ Pour concevoir des expériences complètes et adaptées à chaque brief client s
 
 ## 🎨 Matières vivantes (Paper Shaders)
 Package : `@paper-design/shaders-react`
-Règle d'or : Monter/démonter avec `IntersectionObserver` et fournir un repli `prefers-reduced-motion` pour éviter d'asphyxier la performance.
+**Coût réel mesuré** : ~570 Ko de JavaScript additionnel et une tâche longue d'initialisation bloquante d'environ 1 087 ms. Ce n'est pas « gratuit ».
+
+**Règles strictes de performance** :
+- **Chargement différé obligatoire** : Chargement après le premier rendu via import dynamique (ex: `next/dynamic` sans SSR) + `requestIdleCallback`.
+- **Ligne de flottaison (Above the fold)** : Au plus UN seul shader au-dessus de la ligne de flottaison, et obligatoirement couvert par un poster CSS statique le temps du chargement.
+- **Mobile** : Ne **jamais** l'activer sur mobile sans fournir un repli d'image/CSS (Fallback).
+- **Contexte actif** : Monter/démonter impérativement avec `IntersectionObserver` et s'assurer que `prefers-reduced-motion` désactive le WebGL.
 
 28. **Dégradé Maillé** : `<MeshGradient />`.
     - Repli : Un background-image linéaire CSS ou radial.
