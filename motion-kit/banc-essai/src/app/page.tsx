@@ -104,7 +104,8 @@ export default function Home() {
         iris={{
           image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1500",
           tag: "Acte VI · L'Épilogue",
-          title: <>Prendre le temps<br/><span className="italic text-[#ECC36F]">d&apos;habiter l&apos;instant</span>.</>
+          title: <>Prendre le temps<br/><span className="italic text-[#ECC36F]">d&apos;habiter l&apos;instant</span>.</>,
+          useShader: true
         }}
       />
       

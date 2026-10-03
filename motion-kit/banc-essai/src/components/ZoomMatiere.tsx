@@ -4,7 +4,8 @@ import React, { useRef, useLayoutEffect, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { LucideIcon } from "lucide-react"; // On utilisera Lucide comme placeholder pour l'icône de palmier
+import { LucideIcon } from "lucide-react";
+import { DynamicShaderBackground } from "./DynamicShader"; // On utilisera Lucide comme placeholder pour l'icône de palmier
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,7 +13,7 @@ export interface ZoomMatiereProps {
   layer1: { image: string; title: string; subtitle: string };
   layer2: { image: string; title: string; subtitle: string };
   layer3: { image: string; title: string; tags: string[] };
-  iris: { image: string; tag: string; title: React.ReactNode };
+  iris: { image: string; tag: string; title: React.ReactNode; useShader?: boolean };
   icon?: LucideIcon;
 }
 
@@ -157,11 +158,15 @@ export const ZoomMatiere: React.FC<ZoomMatiereProps> = ({
       {/* Iris */}
       <div ref={irisContentRef} className="absolute inset-0 flex flex-col items-center justify-center will-change-transform opacity-0 z-20" style={{ clipPath: "circle(0% at 50% 50%)" }}>
         <div className="absolute inset-0">
-          <Image src={iris.image} alt="Epilogue" fill sizes="100vw" className="object-cover" />
+          {iris.useShader ? (
+            <DynamicShaderBackground color1="#1C1714" color2="#C4623C" color3="#D4A348" color4="#161311" speed={0.2} />
+          ) : (
+            <Image src={iris.image} alt="Epilogue" fill sizes="100vw" className="object-cover" />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#F8F4EE] via-transparent to-[#1C1714]/60" />
         </div>
-        <div className="relative z-10 text-center px-8 max-w-4xl text-[#1C1714]">
-          <span className="text-xs uppercase tracking-[0.35em] text-[#C4623C] font-semibold block mb-3">
+        <div className="relative z-10 text-center px-8 max-w-4xl text-[#FAF7F2]">
+          <span className="text-xs uppercase tracking-[0.35em] text-[#ECC36F] font-semibold block mb-3">
             {iris.tag}
           </span>
           <h2 className="text-4xl sm:text-6xl md:text-8xl font-normal text-center leading-[1.05] tracking-tight">
