@@ -68,6 +68,18 @@ if [[ -d "$kit/.claude/agents" ]]; then
   done
 fi
 
+# --- Copies reelles depuis references-maison ---
+da_refs_dir=".claude/skills/direction-artistique-premium/references"
+mkdir -p "$dir/$da_refs_dir"
+if [[ -f "$HOME/dev/references-maison/gout/JUGE_YANNICK.md" && ! -e "$dir/$da_refs_dir/JUGE_YANNICK.md" ]]; then
+  cp "$HOME/dev/references-maison/gout/JUGE_YANNICK.md" "$dir/$da_refs_dir/JUGE_YANNICK.md"
+  copied+=("$da_refs_dir/JUGE_YANNICK.md")
+fi
+if [[ -f "$HOME/dev/references-maison/gout/GOUT.md" && ! -e "$dir/$da_refs_dir/GOUT.md" ]]; then
+  cp "$HOME/dev/references-maison/gout/GOUT.md" "$dir/$da_refs_dir/GOUT.md"
+  copied+=("$da_refs_dir/GOUT.md")
+fi
+
 if [[ ! -x "$impeccable_home_bin" ]]; then
   # Le kit ne fournit pas scripts/bin/ (meme regle que par projet), donc rien a
   # copier ici : scripts/impeccable telecharge lui-meme ce binaire au premier

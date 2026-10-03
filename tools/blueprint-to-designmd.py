@@ -22,8 +22,8 @@ try:
     with open(effets_path, "r", encoding="utf-8") as f:
         effets_content = f.read()
 except FileNotFoundError:
-    print(f"Erreur : {effets_path} introuvable.")
-    sys.exit(1)
+    print(f"Info : {effets_path} introuvable, génération sans les effets mesurés.")
+    effets_content = ""
 
 # Extraction des variables CSS globales du :root
 root_vars = re.findall(r'(--[a-zA-Z0-9_-]+):\s*([^;]+);', blueprint_content)

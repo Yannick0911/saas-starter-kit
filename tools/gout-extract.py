@@ -97,8 +97,18 @@ def process_claude():
     return results
 
 def main():
+    import sys
     os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
     
+    if len(sys.argv) > 1:
+        test_file = sys.argv[1]
+        with open(test_file, "r", encoding="utf-8") as f:
+            content = f.read()
+        masked = mask_secrets(content)
+        print(f"Entrée:\n{content}")
+        print(f"Sortie:\n{masked}")
+        return
+
     agy_results = process_antigravity()
     claude_results = process_claude()
     
