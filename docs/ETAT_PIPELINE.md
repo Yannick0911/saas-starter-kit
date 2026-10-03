@@ -53,5 +53,5 @@ La refonte faite ensuite avec Gemini :
 
 ## 4. Questions ouvertes pour le propriétaire
 1. Dois-je entamer la mission 1B ou considérons-nous qu'elle est en attente / obsolète suite à ces révisions globales ?
-2. L'authentification `agy` sous SSH bloque le worker systemd potentiel. Confirmez-vous que vous pouvez lancer une requête interactivement avec l'exécutable sous `~/.local/bin/agy` ?
+2. L'authentification `agy` sous SSH est désormais résolue en exportant les variables d'environnement du bus de session (`XDG_RUNTIME_DIR` et `DBUS_SESSION_BUS_ADDRESS`). L'exécutable sous `~/.local/bin/agy` peut donc être lancé de manière asynchrone sans surcoût de clés API.
 3. Le format de rapport `porte1.json` tronqué est-il problématique pour le parsing de vos scripts N8N ? (Il s'est arrêté brutalement après cache_read_input_tokens).
