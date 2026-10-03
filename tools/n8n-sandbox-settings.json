@@ -2,7 +2,7 @@
   "permissions": {
     "deny": [
       "Bash(git push *)",
-      "Read(~/.ssh/**)", "Read(~/.claude/settings*.json)", "Read(~/.n8n/**)", "Read(~/.config/n8n-pipeline/**)",
+      "Read(~/.ssh/**)", "Read(~/.claude/**)", "Read(~/.n8n/**)", "Read(~/.config/n8n-pipeline/**)",
       "Read(**/.env)", "Read(**/.env.*)", "Read(**/*.pem)", "Read(**/*.key)",
       "Edit(~/.ssh/**)", "Edit(~/.claude/**)", "Edit(~/.n8n/**)", "Edit(~/.config/n8n-pipeline/**)",
       "Edit(**/.claude/settings*.json)", "Edit(**/.mcp.json)"
@@ -19,7 +19,7 @@
     "network": { "allowedDomains": ["registry.npmjs.org", "fonts.googleapis.com", "fonts.gstatic.com", "images.unsplash.com"] },
     "filesystem": {
       "denyRead": ["~/"],
-      "allowRead": ["~/dev/extractions", "~/dev/saas-starter-kit/tools", "~/.cache/ms-playwright", "~/.impeccable/bin", "~/.nvm", "~/.local/bin", "~/.local/lib/node_modules/pnpm", "~/.local/lib/python3.12/site-packages", "~/.cache/pre-commit", "~/dev/references-maison", "~/informations/moodboards", "~/.claude/skills/direction-artistique-premium/references/JUGE_YANNICK.md"]
+      "allowRead": ["~/dev/extractions", "~/dev/saas-starter-kit/tools", "~/.cache/ms-playwright", "~/.impeccable/bin", "~/.nvm", "~/.local/bin", "~/.local/lib/node_modules/pnpm", "~/.local/lib/python3.12/site-packages", "~/.cache/pre-commit", "~/dev/references-maison", "~/informations/moodboards"]
     },
     "credentials": {
       "files": [
