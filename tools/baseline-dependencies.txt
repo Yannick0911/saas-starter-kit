@@ -20,3 +20,4 @@ typescript
 @types/react-dom
 @types/three
 @vitejs/plugin-react
+@paper-design/shaders-react

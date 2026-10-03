@@ -118,3 +118,26 @@ Pour concevoir des expériences complètes et adaptées à chaque brief client s
 - **Codrops** (tympanus.net/codrops) : Démos sous licence MIT.
 - **GSAP Showcase officiel** : Patterns certifiés GreenSock.
 - **Manifeste Créateur** : `references/MANIFESTE_DIRECTION_ARTISTIQUE_VISION_CREATEUR.md`.
+
+---
+
+## 🎨 Matières vivantes (Paper Shaders)
+Package : `@paper-design/shaders-react`
+Règle d'or : Monter/démonter avec `IntersectionObserver` et fournir un repli `prefers-reduced-motion` pour éviter d'asphyxier la performance.
+
+28. **Dégradé Maillé** : `<MeshGradient />`.
+    - Repli : Un background-image linéaire CSS ou radial.
+29. **Grain** : `<GrainGradient />`.
+    - Repli : Image statique avec bruit superposé.
+30. **Texture de Papier** : `<PaperTexture />`.
+    - Repli : Background CSS avec image de papier.
+31. **Verre Cannelé** : `<FlutedGlass image={url} />`.
+    - Repli : Filtre CSS `backdrop-filter: blur()`.
+32. **Eau sur photo** : `<Water image={url} />`.
+    - Repli : Image statique.
+33. **Demi-teinte (Halftone)** : `<HalftoneCmyk image={url} />`.
+    - Repli : Image filtrée CSS `filter: grayscale(1) sepia(1)`.
+34. **Métal Liquide** : `<LiquidMetal image={svgUrl} />`.
+    - Repli : SVG statique.
+35. **Tramage (Dithering)** : `<Dithering />`.
+    - Repli : CSS statique pointillé.
