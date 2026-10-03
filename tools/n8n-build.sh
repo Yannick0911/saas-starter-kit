@@ -47,6 +47,19 @@ STATE_ROOT="$HOME/.local/state/n8n-pipeline"
 SLUG_RE='^[a-z0-9]+(-[a-z0-9]+)*$'
 RESULT_MAX_CHARS=4000
 POLL_STEP=15
+CONF="$HOME/.config/n8n-pipeline/pipeline.conf"
+MIN_FREE_GB="${MIN_FREE_GB:-3}"
+MOTION_KIT_SRC="${MOTION_KIT_SRC:-$kit_dir/motion-kit/banc-essai/src/components}"
+FILENAME_RE='^[a-z0-9][a-z0-9_-]*\.(jpg|jpeg|png|webp)$'
+
+# conf_on <CLE> : vrai seulement si pipeline.conf contient exactement "CLE=on" (ligne qui
+# commence par CLE=). Lu par awk, jamais source ni eval : toute autre valeur, autre cle ou
+# fichier absent = off. Appele uniquement avec les cles de la liste blanche GEMINI_IMAGES
+# et GEMINI_CRITIC.
+conf_on() {
+  [ -f "$CONF" ] || return 1
+  [ "$(awk -v k="$1" 'index($0, k "=") == 1 { v = substr($0, length(k) + 2); gsub(/^[ \t]+|[ \t\r]+$/, "", v); r = v } END { print r }' "$CONF")" = on ]
+}
 
 die() { echo "ERREUR: $*" >&2; exit 1; }
 usage() {
@@ -265,6 +278,10 @@ cmd_worker() {
   fi
 
   export PONYTAIL_DEFAULT_MODE="off"
+  local k
+  for k in GEMINI_IMAGES GEMINI_CRITIC; do
+    if conf_on "$k"; then echo "WARN: $k=on ignore en 9.1 (Gemini non implemente)"; fi
+  done
   mkdir -p "$dev/$SLUG"
   if out="$(cd "$dev/$SLUG" && claude -p "$prompt_text" \
       --settings "$SETTINGS" \

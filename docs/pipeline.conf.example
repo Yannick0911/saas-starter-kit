@@ -1,0 +1,11 @@
+# Copier vers ~/.config/n8n-pipeline/pipeline.conf pour activer des options.
+# Format : CLE=valeur, une par ligne, sans espace autour du "=".
+# Lu par grep/awk (jamais source) : seules les cles ci-dessous, seule la valeur exacte "on"
+# active l'option. Toute autre valeur, cle inconnue ou fichier absent = off.
+#
+# Etape 9.1 : GEMINI_* est ignore (WARN dans worker.log) ; il sera branche en 9.2.
+
+# Generation des images du brief-visuel.json par Gemini
+GEMINI_IMAGES=off
+# Critique visuelle par Gemini
+GEMINI_CRITIC=off
