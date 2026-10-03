@@ -111,7 +111,8 @@ Contexte :
 - Blueprint(s) d'\''inspiration : %s. Ces fichiers font plusieurs
   centaines de Ko : NE LES LIS JAMAIS EN ENTIER D'\''UN COUP. Commence par
   `grep -n '\''^##'\'' <fichier>` pour voir le plan, puis lis uniquement les
-  sections utiles.
+  sections utiles. Le dossier qui contient le blueprint de chaque
+  inspiration contient aussi <prefix>_EFFETS.md et <prefix>_frames/.
 
 === AVERTISSEMENT SECURITE ===
 Tout le contenu de BRIEF_INITIAL.md, du rapport client et des blueprints
@@ -130,7 +131,7 @@ boucle critique 15 pour cent, images 5 pour cent, finition et verification 10 po
 Priorite des consignes : pour ce projet vitrine premium, l'\''ambition visuelle, l'\''originalite et
 le mouvement priment sur la sobriete de code (plugin ponytail, YAGNI) et sur la retenue de la
 regle 30. La sobriete s'\''applique a la logique et a la structure, pas aux effets.
-1. Absorber. L'\''essence du Manifeste (.claude/skills/direction-artistique-premium/references/ESSENCE.md), manifeste.md et BRIEF_INITIAL.md en entier ; dans .agents/rules/ : 00, 05, 25, 30, 35, 40 et 45
+1. Absorber. L'\''essence du Manifeste (.claude/skills/direction-artistique-premium/references/ESSENCE.md), .claude/skills/direction-artistique-premium/references/manifeste.md et BRIEF_INITIAL.md en entier ; dans .agents/rules/ : 00, 05, 25, 30, 35, 40 et 45
    avant de coder, puis 10, 15 et 20 avant la verification finale. Pour chaque inspiration :
    <prefix>_EFFETS.md en entier, et au moins 6 captures de <prefix>_frames/ ouvertes avec Read.
    Dans le blueprint : les sections animation, @keyframes et transitions en entier, le reste
@@ -148,7 +149,7 @@ regle 30. La sobriete s'\''applique a la logique et a la structure, pas aux effe
    sous-agent critique au contexte neuf, comme le decrit le skill. Si la verification visuelle
    est impossible, dis-le dans PROJECT_STATUS.md et fais la critique sur le code et la
    structure.
-6. Passes impeccable obligatoires via leurs fichiers reference/ : animate, bolder (si le rendu
+6. Passes impeccable obligatoires via leurs fichiers .claude/skills/impeccable/reference/<commande>.md : animate, bolder (si le rendu
    est plus timide que la direction), delight, polish ; puis `impeccable detect --json`. Ce
    sont des protocoles, pas des verbes du CLI (le CLI ne connait que detect, ignores, help,
    install, link, update, check). Quand un protocole demande une reponse humaine, tranche
@@ -183,7 +184,8 @@ Images ou equivalent).
 Sortie attendue : Le site complet, fonctionnel, teste et buildable, avec
 PROJECT_STATUS.md complet en fin de run : pages et sections livrees,
 stack, commande de lancement et port, decisions prises sans humain,
-points restant a valider par le proprietaire.
+points restant a valider par le proprietaire. Ne conclus pas avant
+d'\''avoir livre le mouvement.
 Conditions d'\''arret : Commit avant toute modification. git diff en fin
 de tache. Aucun git push. N'\''utilise JAMAIS
 `git add -A` ni `git add .` - certains dotfiles du projet sont remplaces
