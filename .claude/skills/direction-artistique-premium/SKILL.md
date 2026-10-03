@@ -96,8 +96,11 @@ Construis le hero (plongeant, traversant ou monumental) et le moment signature a
 vérifie-les visuellement, puis construis les pages.
 
 ### 6. Boucle du directeur artistique (2 passes au plus)
-Prends les captures avec `scripts/visual-check.sh`, puis lance un sous-agent critique au
+Prends les captures avec `scripts/visual-check.sh`. AVANT d'invoquer le sous-agent critique,
+lis IMPÉRATIVEMENT le fichier `.claude/skills/direction-artistique-premium/references/JUGE_YANNICK.md`
+pour internaliser son standard de jugement et ses lois (GOUT.md). Puis lance un sous-agent critique au
 contexte neuf. Fournis-lui :
+- le texte exact de `JUGE_YANNICK.md` comme prompt système ;
 - les captures desktop et mobile ;
 - `DESIGN_DIRECTION.md` ;
 - `references/ESSENCE.md` et `references/manifeste.md` ;
