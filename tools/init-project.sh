@@ -246,6 +246,18 @@ else
   echo "AVERTISSEMENT : 'npx impeccable install' a echoue — a relancer manuellement dans $PROJECT_DIR une fois le probleme identifie." >&2
 fi
 
+if [ -n "$INSPIRATION_URL" ]; then
+  echo "==> Copie des Marketing Skills (vitrine premium)"
+  mkdir -p .claude/skills
+  for skill in product-marketing seo-audit ai-seo schema copywriting cro site-architecture; do
+    if [ -d "$KIT_DIR/.claude/skills/$skill" ]; then
+      cp -r "$KIT_DIR/.claude/skills/$skill" .claude/skills/
+      echo "  ✓ $skill"
+    fi
+  done
+  echo "  → Les skills sont charges automatiquement. Demande au projet : 'fais un audit SEO' ou 'propose un schema Restaurant'"
+fi
+
 echo "==> Commit initial"
 git add -A
 git commit -q -m "chore: scaffold initial du projet $PROJECT_TYPE ($PROJECT_NAME)"

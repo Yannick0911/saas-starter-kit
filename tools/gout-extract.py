@@ -4,7 +4,7 @@ import json
 import re
 import glob
 
-OUTPUT_FILE = os.path.expanduser("~/dev/references-maison/gout/candidats.jsonl")
+OUTPUT_FILE = os.path.expanduser(os.environ.get("GOUT_OUTPUT", "~/dev/references-maison/gout/candidats.jsonl"))
 AGY_TRANSCRIPTS = os.path.expanduser("~/.gemini/antigravity-ide/brain/*/.system_generated/logs/transcript.jsonl")
 CLAUDE_PROJECTS = os.path.expanduser("~/.claude/projects/")
 
@@ -58,42 +58,47 @@ def process_antigravity():
             print(f"Error reading {path}: {e}")
     return results
 
+def user_text(entry):
+    """Texte d'un message utilisateur d'un JSONL Claude Code (str ou liste de blocs), sinon None."""
+    if entry.get("type") != "user":
+        return None
+    content = (entry.get("message") or {}).get("content")
+    if isinstance(content, list):
+        content = " ".join(b.get("text", "") for b in content if isinstance(b, dict) and b.get("type") == "text")
+    if not isinstance(content, str) or content.startswith("<"):  # ignore les messages système injectés
+        return None
+    return content.strip()
+
+
 def process_claude():
     results = []
-    # Project names we care about
-    valid_projects = ["akoula", "koffi", "saakan", "alfira", "texas", "estheti", "soutrafood"]
-    
-    if not os.path.isdir(CLAUDE_PROJECTS):
-        return results
-
-    # Search Claude logs if available, Claude Code structure: ~/.claude/projects/.../messages.json
-    for root, dirs, files in os.walk(CLAUDE_PROJECTS):
-        # Determine project name loosely based on path
-        lower_path = root.lower()
-        if not any(vp in lower_path for vp in valid_projects):
+    # Filtre de projets : variable GOUT_PROJECTS="a,b" (vide = ta liste par défaut ci-dessous)
+    env = [p.strip().lower() for p in os.environ.get("GOUT_PROJECTS", "").split(",") if p.strip()]
+    valid_projects = env or ["akoula", "koffi", "saakan", "alfira", "texas", "estheti", "soutrafood"]
+    # Claude Code stocke ~/.claude/projects/<projet>/<session>.jsonl (une entrée JSON par ligne)
+    for path in glob.glob(os.path.join(CLAUDE_PROJECTS, "*", "*.jsonl")):
+        project = os.path.basename(os.path.dirname(path))
+        if not any(vp in project.lower() for vp in valid_projects):
             continue
-            
-        for file in files:
-            if file.endswith(".json"):
-                path = os.path.join(root, file)
-                try:
-                    with open(path, "r", encoding="utf-8") as f:
-                        data = json.load(f)
-                        if isinstance(data, list):
-                            for idx, msg in enumerate(data):
-                                if isinstance(msg, dict) and msg.get("role") == "user":
-                                    content = str(msg.get("content", ""))
-                                    if has_design_keyword(content):
-                                        masked = mask_secrets(content)
-                                        results.append({
-                                            "date": msg.get("created_at", ""),
-                                            "projet": os.path.basename(root),
-                                            "source": f"{path} (msg {idx})",
-                                            "texte": masked,
-                                            "longueur": len(masked)
-                                        })
-                except Exception:
-                    pass
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                for n, line in enumerate(f):
+                    try:
+                        entry = json.loads(line)
+                    except ValueError:
+                        continue
+                    text = user_text(entry)
+                    if text and has_design_keyword(text):
+                        masked = mask_secrets(text)
+                        results.append({
+                            "date": entry.get("timestamp", ""),
+                            "projet": project,
+                            "source": f"{path}:{n}",
+                            "texte": masked,
+                            "longueur": len(masked)
+                        })
+        except OSError as e:
+            print(f"Error reading {path}: {e}")
     return results
 
 def main():
