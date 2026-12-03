@@ -1,0 +1,18 @@
+export const MOTION_TOKENS = {
+  curveEnter: "cubic-bezier(0.22, 1, 0.36, 1)",
+  curveExit: "cubic-bezier(0.4, 0, 1, 1)",
+  curveSignature: "cubic-bezier(0.76, 0, 0.24, 1)",
+  easeEditorial: "cubic-bezier(0.22, 1, 0.36, 1)",
+  easeGsapEditorial: "power3.out",
+  easeGsapExit: "power2.in",
+  easeShutter: "power4.inOut",
+  durationMicro: 0.24,
+  durationShutter: 0.68,
+  durationReveal: 0.9,
+  durationContemplation: 1.35,
+  sealRotationSeconds: 24,
+  staggerLookbook: 0.14,
+  scrubSmooth: 0.85,
+  lenisDuration: 1.05,
+  maxSkewDeg: 1.6,
+} as const;
