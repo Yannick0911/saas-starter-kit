@@ -103,7 +103,7 @@ Everything comes in threes: adjectives, benefits, clauses, bullets. "Fast, secur
 
 ### 8. Em dashes (Ban in short copy; cap at 1–2 per page in long copy)
 
-The dash as the default pause, several per paragraph, often carrying a contrast reveal ("It's not a tool — it's a teammate").
+The dash as the default pause, several per paragraph, often carrying a contrast reveal ("It's not a tool - it's a teammate").
 
 **Rewrite:** Use a period, a comma, a colon, or parentheses. In heroes, ads, subject lines, and social posts, use none.
 
@@ -235,7 +235,7 @@ Favored words drift as models change ("delve" peaked in 2024; "enhance," "showca
 
 Run this on every draft before delivering it:
 
-1. **Search for the bans.** Look for "not ", "isn't", "no ", "without", "?", ":" and "—" in headlines, subheads, and short copy, and check each hit against patterns 1–5 and 8.
+1. **Search for the bans.** Look for "not ", "isn't", "no ", "without", "?", ":" and "-" in headlines, subheads, and short copy, and check each hit against patterns 1–5 and 8.
 2. **Read every sentence over 20 words.** If it has more than two commas, check for a trailing pile-on (pattern 3).
 3. **Count the caps.** Fragments, threes, and Cap vocabulary per section.
 4. **Read it aloud.** Mark anywhere you'd sound like a press release or a LinkedIn post.

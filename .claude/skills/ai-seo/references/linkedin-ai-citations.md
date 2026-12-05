@@ -36,8 +36,8 @@ LinkedIn is one of the most-cited domains for professional and B2B queries. But 
 | All linkedin.com | 239K | 185K | 787K | 352K | 292K | 154K (65K in May) | ~0.7K |
 | `/pulse/` articles | 22.7K | 3.3K | 84K | 43K | 51K | 23K | ~0 |
 | `/posts/` | 17.7K | 30.8K | 133K | 62K | 55K | 18K | 0 |
-| `/company/` | — | — | 474K | 51K | 41K | 15K | — |
-| `/in/` profiles | — | — | 103K | 12K | 13K | 15K | — |
+| `/company/` | - | - | 474K | 51K | 41K | 15K | - |
+| `/in/` profiles | - | - | 103K | 12K | 13K | 15K | - |
 
 ---
 

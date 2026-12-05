@@ -1,6 +1,6 @@
 ---
 name: direction-artistique-premium
-description: Direction artistique et motion design pour sites vitrines premium (hôtellerie, restauration, luxe, artisanat d'art, lieux d'exception). À utiliser au début de tout build de site premium, avant d'écrire du code — absorption de la vision du créateur, trois directions distinctes, choix argumenté, moment signature, langage de mouvement, boucle de critique visuelle. Complète frontend-design, les skills gsap et impeccable.
+description: Direction artistique et motion design pour sites vitrines premium (hôtellerie, restauration, luxe, artisanat d'art, lieux d'exception). À utiliser au début de tout build de site premium, avant d'écrire du code - absorption de la vision du créateur, trois directions distinctes, choix argumenté, moment signature, langage de mouvement, boucle de critique visuelle. Complète frontend-design, les skills gsap et impeccable.
 ---
 
 # Direction artistique premium

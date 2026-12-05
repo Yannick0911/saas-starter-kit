@@ -25,7 +25,7 @@ Ce document fixe l'esprit, l'œil critique et les combinaisons formelles à adop
 
 ---
 
-## 👁️ PARTIE I — IMPRESSIONS SUR LA FAÇON DE VOIR L'ESTHÉTIQUE DU CRÉATEUR
+## 👁️ PARTIE I - IMPRESSIONS SUR LA FAÇON DE VOIR L'ESTHÉTIQUE DU CRÉATEUR
 
 ### 1. Le rejet viscéral du fade et du convenu [PRINCIPE]
 Pour le créateur, la pire faute n'est pas l'audace, c'est la tiédeur.
@@ -48,7 +48,7 @@ Le créateur exige que l'espace visuel vibre :
 ### 4. La maîtrise du tempo : la vitesse pour surprendre, la lenteur pour envoûter [PRINCIPE]
 Le créateur refuse le scroll punitif et interminable :
 - Si une section s'éternise sans événement visuel saillant, elle échoue. Le scroll doit être **vif, réactif, raccourci**.
-- Dès que le spectateur atteint le point culminant — le détail d'une matière ou l'épilogue contemplatif —, le temps doit se dilater. Le tempo s'adapte à l'intensité émotionnelle.
+- Dès que le spectateur atteint le point culminant - le détail d'une matière ou l'épilogue contemplatif -, le temps doit se dilater. Le tempo s'adapte à l'intensité émotionnelle.
 
 ### 5. La couleur d'intention contre le noir de facilité [PRINCIPE]
 Alors que 90% des designers choisissent le fond noir par réflexe quand on leur dit « luxe », le créateur impose de chercher la lumière propre au sujet :
@@ -56,7 +56,7 @@ Alors que 90% des designers choisissent le fond noir par réflexe quand on leur 
 
 ---
 
-## 🎬 PARTIE II — L'HISTORIQUE DE L'ITÉRATION : LES 5 SAUTS CRÉATIFS DU LAB V6
+## 🎬 PARTIE II - L'HISTORIQUE DE L'ITÉRATION : LES 5 SAUTS CRÉATIFS DU LAB V6
 
 Revivre les étapes clés permet de comprendre comment une maquette correcte est devenue une expérience cinématographique :
 
@@ -93,7 +93,7 @@ Revivre les étapes clés permet de comprendre comment une maquette correcte est
 
 ---
 
-## 📐 PARTIE III — LES 7 COMMANDEMENTS DU MOTION & DE LA DIRECTION ARTISTIQUE
+## 📐 PARTIE III - LES 7 COMMANDEMENTS DU MOTION & DE LA DIRECTION ARTISTIQUE
 
 ### Règle 1 : La Continuité Cinématographique Ininterrompue [PRINCIPE]
 - Une page d'accueil ou une page vitrine se conçoit comme une **scène en plan-séquence**.
@@ -132,7 +132,7 @@ Revivre les étapes clés permet de comprendre comment une maquette correcte est
 
 ---
 
-## 🎨 PARTIE IV — LA BOÎTE À OUTILS DES COMBINAISONS D'EXCEPTION
+## 🎨 PARTIE IV - LA BOÎTE À OUTILS DES COMBINAISONS D'EXCEPTION
 
 Pour guider le design selon l'identité de chaque client :
 
@@ -162,7 +162,7 @@ Pour guider le design selon l'identité de chaque client :
 
 ---
 
-## 🛠️ PARTIE V — ARCHITECTURE TECHNIQUE & BUDGETS MESURABLES
+## 🛠️ PARTIE V - ARCHITECTURE TECHNIQUE & BUDGETS MESURABLES
 
 Une émotion artistique s'effondre à la première saccade. La direction artistique impose des budgets stricts et mesurables :
 
@@ -186,7 +186,7 @@ Utilisation systématique de `gsap.context()` dans React pour purger à 100% les
 
 ---
 
-## 📋 PARTIE VI — CHECKLIST DE CONTRÔLE BORNÉE (2 PASSES MAX)
+## 📋 PARTIE VI - CHECKLIST DE CONTRÔLE BORNÉE (2 PASSES MAX)
 
 Avant de déclarer un travail accompli ou de soumettre un site au propriétaire, Claude doit passer ce crible d'évaluation. **Procédure : 2 passes de correction au plus ; si un point reste en échec, documente-le dans PROJECT_STATUS.md et continue.**
 

@@ -106,11 +106,11 @@ Pour concevoir des expériences complètes et adaptées à chaque brief client s
 
 | Combinaison | Profil Métier | Enchaînement Narratif | Effet Signature Principal |
 |---|---|---|---|
-| **Alpha — La Traversée** | Hôtellerie d'exception, Châteaux, Domaines | Hero 3D Plongeant (21) → Récit Épinglé (6) → Guillotine Slam (22) → Épilogue (26) | Plongée vertigineuse traversant le lettrage vers le paysage |
-| **Bêta — Le Diptyque Contra-Scroll** | Mode, Haute Joaillerie, Parfumerie | Ouverture Rideau (1) → Split Contra-Scroll (Images ↑ / Mots ↓) → Zoom Macro (25) → Footer Final (20) | Tension visuelle asymétrique entre image et verbe |
-| **Gamma — La Déambulation Vivante** | Résidences, Galeries d'Art, Édition | Hero Typographique XXL (11) → Déambulation Asymétrique « Effet Cassé » (24) → Typo 2.5D (23) → Épilogue (26) | Cartes et textes décorrélés flottant à contretemps |
-| **Delta — La Matière Pure** | Artisanat d'Art, Gastronomie, Céramique | Hero Minimaliste Solaire → Révélation d'Images (4) → Zoom Macro Sensoriel (25) → Liste Survolée (13) | Immersion microscopique dans le grain et la texture |
-| **Epsilon — Le Choc Électrique** | Événementiel exclusif, Clubs privés, Nightlife | Hero Vidéo Masqué (10) → Slam Guillotine (22) → Typo Marquee Scrub (11) → Boutons Magnétiques (12) | Ruptures angulaires brutales et typographies monumentales |
+| **Alpha - La Traversée** | Hôtellerie d'exception, Châteaux, Domaines | Hero 3D Plongeant (21) → Récit Épinglé (6) → Guillotine Slam (22) → Épilogue (26) | Plongée vertigineuse traversant le lettrage vers le paysage |
+| **Bêta - Le Diptyque Contra-Scroll** | Mode, Haute Joaillerie, Parfumerie | Ouverture Rideau (1) → Split Contra-Scroll (Images ↑ / Mots ↓) → Zoom Macro (25) → Footer Final (20) | Tension visuelle asymétrique entre image et verbe |
+| **Gamma - La Déambulation Vivante** | Résidences, Galeries d'Art, Édition | Hero Typographique XXL (11) → Déambulation Asymétrique « Effet Cassé » (24) → Typo 2.5D (23) → Épilogue (26) | Cartes et textes décorrélés flottant à contretemps |
+| **Delta - La Matière Pure** | Artisanat d'Art, Gastronomie, Céramique | Hero Minimaliste Solaire → Révélation d'Images (4) → Zoom Macro Sensoriel (25) → Liste Survolée (13) | Immersion microscopique dans le grain et la texture |
+| **Epsilon - Le Choc Électrique** | Événementiel exclusif, Clubs privés, Nightlife | Hero Vidéo Masqué (10) → Slam Guillotine (22) → Typo Marquee Scrub (11) → Boutons Magnétiques (12) | Ruptures angulaires brutales et typographies monumentales |
 
 ---
 

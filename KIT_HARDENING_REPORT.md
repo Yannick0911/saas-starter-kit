@@ -5,11 +5,11 @@ réutilisable, PAS un projet applicatif). Chaque section reprend une étape de
 la démarche REASONING du prompt de mise à jour, avec la commande exacte
 exécutée comme preuve.
 
-## 1. Localiser ou créer le dossier cible — OK
+## 1. Localiser ou créer le dossier cible - OK
 
 Le dossier existait déjà (`~/dev/saas-starter-kit`, créé le 23 août), avec
 uniquement `.agents/rules/` (6 fichiers), `rules-extensions/` (vide) et un
-`README.md` — aucun signe de vraie application (pas de `package.json`, pas
+`README.md` - aucun signe de vraie application (pas de `package.json`, pas
 de `node_modules`, pas de config DB). Le garde-fou de sécurité de CONTEXT a
 été appliqué avant de continuer : ce n'est pas le mauvais dossier.
 
@@ -19,7 +19,7 @@ ls -la ~/dev/saas-starter-kit
 # → .agents/, README.md, rules-extensions/ uniquement
 ```
 
-## 2. État Git du dossier kit — OK
+## 2. État Git du dossier kit - OK
 
 Aucun `.git` présent avant intervention. Initialisé :
 ```
@@ -28,11 +28,11 @@ cd ~/dev/saas-starter-kit && git init
 Aucune modification non commitée préexistante à signaler (dossier neuf côté
 Git).
 
-## 3. Scan de secrets défensif — OK
+## 3. Scan de secrets défensif - OK
 
 `gitleaks` était déjà installé (`/usr/bin/gitleaks`, `gitleaks version`
-n'affiche pas de numéro exploitable — binaire visiblement construit sans
-`ldflags` de version — mais la commande `detect` fonctionne normalement).
+n'affiche pas de numéro exploitable - binaire visiblement construit sans
+`ldflags` de version - mais la commande `detect` fonctionne normalement).
 
 ```
 gitleaks detect --no-git -v -s .
@@ -40,7 +40,7 @@ gitleaks detect --no-git -v -s .
 ```
 Aucun secret trouvé, avant comme après écriture des 7 fichiers de règles.
 
-## 4. Écriture des 7 fichiers de règles + README — OK avec une exception signalée
+## 4. Écriture des 7 fichiers de règles + README - OK avec une exception signalée
 
 Les 6 fichiers suivants ont été remplacés directement par le contenu fourni
 (anciennes versions confirmées être de simples versions antérieures du même
@@ -57,7 +57,7 @@ chapitre) :
 
 **Exception signalée et traitée avec confirmation utilisateur** :
 `.agents/rules/25-port-allocation.md` (nom différent du `25-project-
-conventions.md` attendu) contenait une personnalisation volontaire claire —
+conventions.md` attendu) contenait une personnalisation volontaire claire -
 une procédure concrète de vérification de ports (`ss -tuln` + `docker ps
 -a`) et un retour d'expérience réel ("vécu concrètement sur SoutraFood, deux
 fois dans la même mission"), absents de la version générique fournie dans le
@@ -79,17 +79,17 @@ find . -iname "*master_rules*"
 # → aucun résultat
 ```
 
-## 5. Dossier `rules-extensions/` — OK
+## 5. Dossier `rules-extensions/` - OK
 
 Dossier vide confirmé (`find rules-extensions -type f` → aucun résultat
 avant intervention). `rules-extensions/README.md` ajouté, expliquant que ce
 dossier reçoit un `RULES.<stack>.md` par projet consommateur du kit, et
 reste vide dans le gabarit lui-même.
 
-## 6. Pre-commit hook sur le dépôt kit — OK, testé réellement
+## 6. Pre-commit hook sur le dépôt kit - OK, testé réellement
 
 `pre-commit` était déjà installé (`/home/sycy0911/anaconda3/bin/pre-commit`,
-version 4.6.2) — pas de réinstallation nécessaire.
+version 4.6.2) - pas de réinstallation nécessaire.
 
 `.pre-commit-config.yaml` créé avec le hook officiel `gitleaks/gitleaks`
 (rev `v8.21.2`). Installé :
@@ -119,10 +119,10 @@ pre-commit install
 Le hook est donc confirmé actif et fonctionnel, avec la réserve suivante à
 noter : un secret mal formé ou d'un type non couvert par les règles par
 défaut de gitleaks (ex. un secret interne à l'entreprise, sans préfixe
-reconnaissable) ne serait pas détecté — la vigilance humaine reste le
+reconnaissable) ne serait pas détecté - la vigilance humaine reste le
 premier filet, gitleaks le second.
 
-## 7. Premier commit propre du kit — OK
+## 7. Premier commit propre du kit - OK
 
 ```
 git add .agents README.md rules-extensions .pre-commit-config.yaml
@@ -132,7 +132,7 @@ git commit -m "Starter kit v2 : 7 fichiers de regles + tooling ..."
 Commit `4b920da`, 10 fichiers, 961 insertions. `git status` confirme l'arbre
 de travail propre après commit.
 
-## 8. Registre de ports partagé — OK, non modifié (déjà initialisé)
+## 8. Registre de ports partagé - OK, non modifié (déjà initialisé)
 
 `~/dev/PORTS.md` existait déjà, avec des entrées réelles pour plusieurs
 projets (chapevent, avanza, smartstream_core, SoutraFood). Conformément à la
@@ -141,7 +141,7 @@ modification apportée**. Vérification de cohérence avec le format décrit
 dans `25-project-conventions.md` (tableau `Port | Projet | Service | Type`) :
 cohérent, le fichier existant suit exactement ce format.
 
-## 9. Plugins globaux — OK, déjà installés (aucune action nécessaire)
+## 9. Plugins globaux - OK, déjà installés (aucune action nécessaire)
 
 Les deux plugins étaient déjà présents sur les deux registres avant cette
 session :
@@ -161,7 +161,7 @@ introuvable) ; il a été localisé et utilisé via
 `~/.antigravity-ide/extensions/anthropic.claude-code-2.1.268-linux-x64/resources/native-binary/claude`,
 comme anticipé dans le prompt.
 
-## 10. Skill prompt-master — OK
+## 10. Skill prompt-master - OK
 
 `~/.claude/skills/prompt-master` n'existait pas. Cloné :
 ```
@@ -170,10 +170,10 @@ git clone https://github.com/nidhinjs/prompt-master ~/.claude/skills/prompt-mast
 `SKILL.md` bien présent à la racine du dépôt cloné (32 138 octets), avec
 `README.md`, `LICENSE` et un dossier `references/`. Aucun dossier `hooks/`
 détecté dans le dépôt cloné (vérification anti-injection de
-`05-ai-agent-safety.md` §4) — surface d'attaque minimale. Installation
+`05-ai-agent-safety.md` §4) - surface d'attaque minimale. Installation
 déclarée valide.
 
-## 11. Rapport final — ce document
+## 11. Rapport final - ce document
 
 `KIT_HARDENING_REPORT.md` écrit à la racine de `~/dev/saas-starter-kit`.
 
@@ -185,7 +185,7 @@ déclarée valide.
   pour confirmer que la fusion (procédure ports + anti-emoji) convient
   telle quelle, ou l'ajuster.
 - Le hook pre-commit ne détecte que les formats de secrets connus de
-  gitleaks (clés AWS/GitHub/Stripe/etc. bien formées) — un secret interne
+  gitleaks (clés AWS/GitHub/Stripe/etc. bien formées) - un secret interne
   sans forme reconnaissable ne serait pas bloqué automatiquement.
 - Committer aussi `KIT_HARDENING_REPORT.md` lui-même dans le dépôt kit si
   tu veux le garder comme trace historique (actuellement non commité,

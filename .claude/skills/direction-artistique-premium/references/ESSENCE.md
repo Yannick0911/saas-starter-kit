@@ -32,12 +32,12 @@ Ne lis pas ces règles au premier degré (voir l'incident du « fil conducteur �
 
 ## 🧩 LES 6 COMBINAISONS MODULAIRES D'AGENCEMENT
 
-1. **Alpha — La Traversée** (Hôtels de prestige, domaines) : Caméra 3D plongeant vers le sol/l'eau avec traversée et mise à l'échelle monumentale (scale 1 vers 5) du mot d'ouverture.
-2. **Bêta — Le Diptyque Contra-Scroll** (Mode, joaillerie, gastronomie) : Écran scindé où les photographies montent à gauche tandis que les poèmes et détails descendent à droite.
-3. **Gamma — La Déambulation Vivante** (Résidences privées, galeries d'art) : Cartes asymétriques en quinconce avec décalage de scrub image/texte sur fond de typographie 2.5D flottante.
-4. **Delta — La Matière Pure** (Artisanat d'art, céramique, ébénisterie) : Révélation par masque circulaire s'élargissant vers le cœur microscopique d'une texture noble.
-5. **Epsilon — Le Choc Électrique** (Clubs privés, événements sélects) : Lames géométriques massives claquant à très haute vitesse pour une rupture visuelle radicale.
-6. **Zêta — L'Épilogue Majestueux** (Clôture d'expérience) : Décélération solennelle du scroll, typographie d'adieu monumentale, brise continue et bouton d'action magnétique.
+1. **Alpha - La Traversée** (Hôtels de prestige, domaines) : Caméra 3D plongeant vers le sol/l'eau avec traversée et mise à l'échelle monumentale (scale 1 vers 5) du mot d'ouverture.
+2. **Bêta - Le Diptyque Contra-Scroll** (Mode, joaillerie, gastronomie) : Écran scindé où les photographies montent à gauche tandis que les poèmes et détails descendent à droite.
+3. **Gamma - La Déambulation Vivante** (Résidences privées, galeries d'art) : Cartes asymétriques en quinconce avec décalage de scrub image/texte sur fond de typographie 2.5D flottante.
+4. **Delta - La Matière Pure** (Artisanat d'art, céramique, ébénisterie) : Révélation par masque circulaire s'élargissant vers le cœur microscopique d'une texture noble.
+5. **Epsilon - Le Choc Électrique** (Clubs privés, événements sélects) : Lames géométriques massives claquant à très haute vitesse pour une rupture visuelle radicale.
+6. **Zêta - L'Épilogue Majestueux** (Clôture d'expérience) : Décélération solennelle du scroll, typographie d'adieu monumentale, brise continue et bouton d'action magnétique.
 
 ---
 
