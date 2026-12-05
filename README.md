@@ -1,79 +1,56 @@
-# SaaS Starter Kit — v2 (durci)
+# SaaS Starter Kit v2 — Hardened AI-Native Engineering Foundation
 
-Socle réutilisable pour chaque nouveau projet SaaS. v2 = fichiers durcis
-après audit croisé OWASP Top 10:2025, OWASP API Security Top 10, recherche
-2025-2026 sur les risques spécifiques au vibe coding (slopsquatting,
-injection de prompt, RLS Supabase), et droit ivoirien/RGPD.
+![Security](https://img.shields.io/badge/OWASP-Top_10:2025-000000?style=flat-square&logo=owasp&logoColor=white)
+![Next.js](https://img.shields.io/badge/Template-Next.js_16_+_Tailwind_v4-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![Playwright](https://img.shields.io/badge/Automation-Playwright_Extractor-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![Gitleaks](https://img.shields.io/badge/Pre--Commit-Gitleaks-2ea44f?style=flat-square)
 
-## Contenu de ce dossier
+**SaaS Starter Kit v2** is my personal, battle-tested **production foundation and AI-agent governance harness** used to bootstrap every SaaS application and flagship web experience I build.
 
-- `.agents/rules/00-code-quality-core.md` — socle qualité stack-agnostique
-  (+ CI, migrations, observabilité)
-- `.agents/rules/05-ai-agent-safety.md` — **nouveau** : risques spécifiques
-  au code généré par IA (dépendances hallucinées, injection de prompt,
-  niveaux d'autonomie, test RLS obligatoire)
-- `.agents/rules/10-security-checklist.md` — checklist sécurité durcie
-  (mapping OWASP 2025, Argon2id, BOLA, CORS, webhooks, en-têtes HTTP,
-  supply chain)
-- `.agents/rules/15-privacy-legal-checklist.md` — **nouveau** : Loi
-  ivoirienne n°2013-450/ARTCI + RGPD si audience internationale
-- `.agents/rules/20-launch-checklist.md` — checklist lancement/SEO
-  (+ Core Web Vitals, accessibilité WCAG 2.2 AA)
-- `.agents/rules/25-project-conventions.md` — **nouveau** : registre de
-  ports partagé (`~/dev/PORTS.md`), standard anti-emoji dans l'UI
-- `.agents/rules/30-web-design-workflow.md` — **nouveau** : reverse
-  engineering de sites de référence, bibliothèques DESIGN.md, vocabulaire
-  motion design, vérification visuelle via le browser subagent Antigravity
-- `.agents/rules/35-premium-feel-checklist.md` — checklist ressenti premium,
-  système de composants, copywriting, direction artistique et motion
-- `.agents/rules/40-motion-vitrine-premium.md` — **nouveau** : standard de
-  mouvement et 8 recettes d'animation obligatoires pour vitrines premium
-- `.agents/rules/45-tendances-design-2026.md` — **nouveau** : 15 techniques
-  classées, palettes luxe et direction anti-IA issues des tendances 2026
-- `rules-extensions/` — extensions par stack, à créer au fur et à mesure
-  (`RULES.python-fastapi.md`, `RULES.node-next.md`...)
+Hardened after a cross-audit against **OWASP Top 10:2025**, **OWASP API Security Top 10**, **2025–2026 AI-assisted coding risks** (slopsquatting, prompt injection, Supabase RLS leaks), and **GDPR / ARTCI (Côte d'Ivoire)** data privacy requirements.
 
-## Outils installés une fois pour toutes (globaux, pas par projet)
+---
 
-| Outil | Rôle | Commande |
-|---|---|---|
-| superpowers | Méthodologie SDLC (brainstorm → plan → TDD → review) | `agy plugin install https://github.com/obra/superpowers` |
-| ponytail | Anti-sur-ingénierie, code minimal | `agy plugin install https://github.com/DietrichGebert/ponytail` |
+## Architecture
 
-## Outils installés par projet
+```mermaid
+flowchart TD
+    RULES[".agents/rules/<br/>Hardened Engineering & Security Rules"] --> INIT["Scaffolding Scripts<br/>(new-premium-project.sh · init-poc-v2.sh)"]
+    EXT["Playwright Headless Extractor<br/>(Computed CSS · Fonts · Tokens)"] --> INIT
+    INIT --> APP["Production Next.js 16 / SaaS App<br/>(TDD · Gitleaks · Strict TS · Zero-Slop UI)"]
+    PIPE["Two-Phase Automated Build Pipeline<br/>(n8n-build.sh · Validation Gates)"] --> APP
+```
 
-| Outil | Rôle | Commande |
-|---|---|---|
-| impeccable | Design anti-slop, skill actif par défaut | `npx impeccable install` puis `/impeccable init` (projet neuf) ou `/impeccable document` (projet existant) |
-| gitleaks | Scan de secrets pre-commit + CI | voir section outillage sécurité du tuto |
+---
 
-## Décisions prises (ne pas réinstaller sans relire pourquoi)
+## What's Inside
 
-- `emilkowalski/skills` : uniquement `ask-sonner`, `pick-ui-library`,
-  `animate` en usage ponctuel — jamais en skill "always-on" pour éviter un
-  conflit avec impeccable.
-- `taste-skill` : non installé (redondant avec impeccable). À revoir
-  seulement pour les skills de génération d'images de référence si un projet
-  en a besoin.
-- `orca`, `loop-engineering` : mis de côté, à réévaluer une fois plusieurs
-  projets/clients actifs en simultané.
+- **Hardened Rule Corpus (`.agents/rules/`)**:
+  - `00-code-quality-core.md` — Strict TDD, native-first architecture, `PROJECT_STATUS.md` portable memory.
+  - `05-ai-agent-safety.md` — Defenses against slopsquatting, malicious shell execution, and untrusted repos.
+  - `10-security-checklist.md` — OWASP Top 10 + West African Mobile Money (Wave, Orange Money, MTN MoMo, Djamo) webhook hardening.
+  - `15-privacy-legal-checklist.md` — GDPR & Côte d'Ivoire ARTCI compliance.
+  - `20-launch-checklist.md` — Core Web Vitals, WCAG accessibility, SEO, cache headers.
+  - `25-project-conventions.md` — Shared port registry, retroactive `.gitignore` safety, zero-emoji UI rule.
+  - `30-web-design-workflow.md` & `35-premium-feel-checklist.md` — Anti-slop design engineering, 60-30-10 color balance, typography, and motion craft.
+- **Custom Engineering Tooling (`tools/`)**:
+  - Automated Next.js 16 + Tailwind v4 + local `.woff2` scaffolding scripts.
+  - Playwright Headless Design System Extractor (`extract-design-system/`).
+  - Two-phase automated build & QA pipeline (`n8n-build.sh`).
 
-## Séquence de démarrage d'un nouveau projet
+---
 
-1. `mkdir mon-projet && cd mon-projet && git init`
-2. Copier `.agents/rules/` de ce kit dans le nouveau projet.
-3. Ajouter l'extension de stack pertinente dans `rules-extensions/`.
-4. `npx impeccable install`
-5. Ouvrir Antigravity dans le dossier du projet, taper `/impeccable init`.
-6. Décrire l'idée en langage naturel — laisser le skill `brainstorming` de
-   superpowers poser ses questions avant tout code.
-7. Avant mise en production : demander un audit contre
-   `10-security-checklist.md`, `15-privacy-legal-checklist.md` et
-   `20-launch-checklist.md`, plus `/impeccable audit`.
+## Development Timeline & Metrics
 
-## Séquence pour un projet déjà entamé
+| Metric | Value |
+|---|---|
+| **Development Window** | Sep 2026 – Dec 2026 |
+| **Active Build Days** | 11 focused engineering days |
+| **Commit History** | 83 structured commits |
+| **Role** | Creator & Maintainer |
 
-Voir le tuto associé — la différence principale : un audit de baseline
-(secrets déjà commités, RLS déjà en place ou non, dépendances déjà
-installées) doit précéder toute mise en place des nouvelles règles, pour ne
-pas confondre dette technique préexistante et nouveau travail.
+---
+
+## Author
+
+Built by **Yannick Sica** — Full-Stack Engineer & AI-Native Solo Builder (Abidjan, Côte d'Ivoire).
