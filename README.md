@@ -1,4 +1,4 @@
-# SaaS Starter Kit v2 — Hardened AI-Native Engineering Foundation
+# SaaS Starter Kit v2 | Hardened AI-Native Engineering Foundation
 
 ![Security](https://img.shields.io/badge/OWASP-Top_10:2025-000000?style=flat-square&logo=owasp&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Template-Next.js_16_+_Tailwind_v4-000000?style=flat-square&logo=nextdotjs&logoColor=white)
@@ -26,13 +26,13 @@ flowchart TD
 ## What's Inside
 
 - **Hardened Rule Corpus (`.agents/rules/`)**:
-  - `00-code-quality-core.md` — Strict TDD, native-first architecture, `PROJECT_STATUS.md` portable memory.
-  - `05-ai-agent-safety.md` — Defenses against slopsquatting, malicious shell execution, and untrusted repos.
-  - `10-security-checklist.md` — OWASP Top 10 + West African Mobile Money (Wave, Orange Money, MTN MoMo, Djamo) webhook hardening.
-  - `15-privacy-legal-checklist.md` — GDPR & Côte d'Ivoire ARTCI compliance.
-  - `20-launch-checklist.md` — Core Web Vitals, WCAG accessibility, SEO, cache headers.
-  - `25-project-conventions.md` — Shared port registry, retroactive `.gitignore` safety, zero-emoji UI rule.
-  - `30-web-design-workflow.md` & `35-premium-feel-checklist.md` — Anti-slop design engineering, 60-30-10 color balance, typography, and motion craft.
+  - `00-code-quality-core.md` | Strict TDD, native-first architecture, `PROJECT_STATUS.md` portable memory.
+  - `05-ai-agent-safety.md` | Defenses against slopsquatting, malicious shell execution, and untrusted repos.
+  - `10-security-checklist.md` | OWASP Top 10 + West African Mobile Money (Wave, Orange Money, MTN MoMo, Djamo) webhook hardening.
+  - `15-privacy-legal-checklist.md` | GDPR & Côte d'Ivoire ARTCI compliance.
+  - `20-launch-checklist.md` | Core Web Vitals, WCAG accessibility, SEO, cache headers.
+  - `25-project-conventions.md` | Shared port registry, retroactive `.gitignore` safety, zero-emoji UI rule.
+  - `30-web-design-workflow.md` & `35-premium-feel-checklist.md` | Anti-slop design engineering, 60-30-10 color balance, typography, and motion craft.
 - **Custom Engineering Tooling (`tools/`)**:
   - Automated Next.js 16 + Tailwind v4 + local `.woff2` scaffolding scripts.
   - Playwright Headless Design System Extractor (`extract-design-system/`).
@@ -53,4 +53,4 @@ flowchart TD
 
 ## Author
 
-Built by **Yannick Sica** — Full-Stack Engineer & AI-Native Solo Builder (Abidjan, Côte d'Ivoire).
+Built by **Yannick Sica** | Full-Stack Engineer & AI-Native Solo Builder (Abidjan, Côte d'Ivoire).
