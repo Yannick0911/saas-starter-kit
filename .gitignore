@@ -4,3 +4,5 @@ node_modules/
 .visual-check/
 *.log
 __pycache__/
+videos/
+qa-screenshots/
